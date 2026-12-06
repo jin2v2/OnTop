@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="card" face="AS" viewBox="-120 -168 240 336" width="240" height="336">
+  <title>Ace of spades</title>
+  <defs>
+    <symbol id="ace" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMinYMid">
+      <path d="M-270 460H-110M-200 450L0-460L200 450M110 460H270M-120 130H120" stroke="#111" stroke-width="80" stroke-linecap="square" stroke-miterlimit="1.5" fill="none"/>
+    </symbol>
+    <symbol id="spade" viewBox="-600 -600 1200 1200" preserveAspectRatio="xMidYMid">
+      <path d="M0-500C100-250 355-100 355 185A150 150 0 0 1 55 185A10 10 0 0 0 35 185C35 385 85 400 130 500H-130C-85 400-35 385-35 185A10 10 0 0 0-55 185A150 150 0 0 1-355 185C-355-100-100-250 0-500Z" fill="#111"/>
+    </symbol>
+  </defs>
+  <rect x="-119.5" y="-167.5" width="239" height="335" rx="12" fill="#fff" stroke="#111"/>
+  <use href="#spade" x="-82.4" y="-82.4" width="164.8" height="164.8"/>
+  <g id="corner">
+    <use href="#ace" x="-114.4" y="-156" width="32" height="32"/>
+    <use href="#spade" x="-111.784" y="-119" width="26.769" height="26.769"/>
+  </g>
+  <use href="#corner" transform="rotate(180)"/>
+</svg>

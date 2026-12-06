@@ -1,0 +1,46 @@
+ontop:
+  rankings:
+    park:
+      started-at: ${PARK_RANKING_STARTED_AT:2026-11-02T00:00:00Z}
+      jumpmap-started-at: ${PARK_JUMPMAP_RANKING_STARTED_AT:${PARK_RANKING_STARTED_AT:2026-11-02T00:00:00Z}}
+  game-start:
+    enabled: ${GAME_START_ENABLED:false}
+  games:
+    alkkagi:
+      enabled: ${GAME_ALKKAGI_ENABLED:false}
+    omok:
+      enabled: ${GAME_OMOK_ENABLED:false}
+    farkle:
+      enabled: ${GAME_FARKLE_ENABLED:false}
+    onecard:
+      enabled: ${GAME_ONECARD_ENABLED:false}
+    bridge:
+      enabled: ${GAME_BRIDGE_ENABLED:false}
+    ledger:
+      enabled: ${GAME_LEDGER_ENABLED:false}
+    halligalli:
+      enabled: ${GAME_HALLIGALLI_ENABLED:false}
+      result-pause-ms: ${GAME_HALLIGALLI_RESULT_PAUSE_MS:1000}
+  minigames:
+    enabled: ${MINIGAMES_ENABLED:false}
+    bungeoppang-v5-enabled: ${BUNGEOPPANG_V5_ENABLED:false}
+    # 숙이기 구간을 기록하는 FE 배포 후에만 2로 전환한다. 이미 시작한 판은 시작 시 버전으로 판정한다.
+    jump-rope-rules-version: ${JUMP_ROPE_RULES_VERSION:1}
+  shop:
+    enabled: ${SHOP_ENABLED:false}
+  raffle:
+    enabled: ${RAFFLE_ENABLED:false}
+    draw-enabled: ${RAFFLE_DRAW_ENABLED:false}
+  event:
+    minigame:
+      enabled: ${MINIGAME_AWARD_ENABLED:false}
+      auto-enabled: ${MINIGAME_AWARD_AUTO_ENABLED:true}
+    asset:
+      enabled: ${ASSET_AWARD_ENABLED:false}
+      auto-enabled: ${ASSET_AWARD_AUTO_ENABLED:true}
+  notes:
+    enabled: ${NOTES_ENABLED:false}
+    privacy-secret: ${NOTES_PRIVACY_SECRET:}
+  world:
+    emote:
+      codes: ${WORLD_EMOTE_CODES:WAVE,CLAP,APPLAUSE_REQUEST,TSK,FART}
