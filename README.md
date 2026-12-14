@@ -11,31 +11,19 @@
 
 | 누적 가입자 | 정식 오픈 첫날 활성 이용자 | 최대 동시 접속자 |
 | :---: | :---: | :---: |
-| **461명** | **216명** | **약 80명** |
+| **461명** | **216명** | **약 80명** <sub>(최종 발표 기준)</sub> |
 
-[서비스 소개](#서비스-소개) · [서비스 화면](#서비스-화면) · [개인 기여](#개인-기여) · [문제 해결](#문제-해결) · [기술 스택](#기술-스택) · [시스템 아키텍처](#시스템-아키텍처) · [팀 구성](#팀-구성) · [실행과 검증](#실행과-검증)
+[**최상진의 역할**](#개인-기여)　프론트엔드 · 백엔드 · 데이터 처리
+
+[서비스 소개](#서비스-소개) · [문제 해결](#문제-해결) · [시스템 아키텍처](#시스템-아키텍처) · [기술 스택](#기술-스택) · [팀 구성](#팀-구성) · [회고](#회고와-개선-방향) · [실행과 검증](#실행과-검증)
 
 </div>
 
-**최상진 · 프론트엔드 · 백엔드 · 데이터 처리**<br>
-[매크로 탐지](#게임-매크로-탐지) · [조회 최적화](#인덱스와-집계-캐시) · [동시 정산](#미니게임-보상-정산) · [실시간 전송](#실시간-공원-상태-전송) · [공원과 VR](#공원과-vr-조작)
-
 ## 서비스 소개
 
-친구가 오목을 두고 있다면 빈자리에 앉아 한 판 겨루거나, 옆에서 구경하며 다음 수를 짚어 줄 수 있습니다. 탑골공원에서 한 판의 대국을 둘러싸고 어울리는 모습을 PC와 VR 브라우저에 옮겼습니다.
+친구가 공원에서 오목을 두고 있다면 빈자리에 앉아 한 판 겨루거나, 옆에서 구경하며 바둑판에 다음 수를 짚어 줄 수 있습니다. 다시 광장으로 돌아오면 친구와 함께 꼬치 가게를 운영하거나 혼자 미니게임을 즐기고, 모은 엽전으로 캐릭터를 꾸밉니다.
 
-> **운영 중 접수한 의견 45건**　점프맵에서 움직이는 발판 위의 캐릭터가 떨린다는 제보를 받고, [발판과 캐릭터의 위치를 같은 서버 시각에 맞춰 계산](frontend/src/features/jumpmap/renewalMotion.ts)하도록 바꿨습니다.
-
-<details>
-<summary><strong>운영 지표의 집계 기간과 채널 설정</strong></summary>
-
-- **가입과 활동**　461명은 프로젝트 누적 가입자입니다. 첫날 활성 이용자는 정식 오픈 당일에 활동한 이용자 수입니다.
-- **공원 입장과 게임 참여**　1차 배포일은 11월 3일입니다. 입장·참여 통계는 10월 29일부터 11월 18일 13:39(한국 시간)까지의 기록을 집계했습니다. 이 기간에 공원에 입장한 고유 계정은 **428개**, 테이블 게임이나 미니게임에 참여한 고유 계정은 **315개**였습니다.
-- **채널 운영**　최종 발표 당시 채널 정원은 30명이었고, 열린 채널마다 28명 이상이 접속하면 예비 채널을 열었습니다. 최대 동시 접속자 약 80명은 팀이 발표한 서비스 전체 수치입니다. [저장소의 설정 예시](infra/app/prod.app.env.example#L63-L68)는 채널당 20명, 예비 채널 생성 기준 18명, 최대 2개입니다. 이 값은 환경 변수로 조정합니다.
-
-</details>
-
-## 서비스 화면
+### 서비스 화면
 
 | ① 광장 · 친구와 인사하기 | ② 돌탁자 · 오목 대국 준비 |
 | :---: | :---: |
@@ -76,88 +64,208 @@
 
 </details>
 
+> **운영 중 접수한 의견 45건**　그중 점프맵에서 움직이는 발판 위의 캐릭터가 떨린다는 제보를 받고, [발판과 캐릭터의 위치를 같은 서버 시각에 맞춰 계산](frontend/src/features/jumpmap/renewalMotion.ts)하도록 바꿨습니다.
+
+<details>
+<summary><strong>운영 지표의 집계 기간과 채널 설정</strong></summary>
+
+- **가입과 활동**　461명은 프로젝트 누적 가입자입니다. 첫날 활성 이용자는 정식 오픈 당일에 활동한 이용자 수입니다.
+- **공원 입장과 게임 참여**　1차 배포일은 11월 3일입니다. 입장·참여 통계는 10월 29일부터 11월 18일 13:39(한국 시간)까지의 기록을 집계했습니다. 이 기간에 공원에 입장한 고유 계정은 **428개**, 테이블 게임이나 미니게임에 참여한 고유 계정은 **315개**였습니다.
+- **채널 운영**　최종 발표 당시 채널 정원은 30명이었고, 열린 채널마다 28명 이상이 접속하면 예비 채널을 열었습니다. 최대 동시 접속자 약 80명은 팀이 발표한 서비스 전체 수치입니다. [저장소의 설정 예시](infra/app/prod.app.env.example#L63-L68)는 채널당 20명, 예비 채널 생성 기준 18명, 최대 2개입니다. 이 값은 환경 변수로 조정합니다.
+
+</details>
+
 ## 개인 기여
 
-- **프론트엔드**　공원·VR 조작과 [붕어빵](#붕어빵-미니게임)·[꼬치왕](#협동-게임과-보상-정산)의 플레이 화면을 구현했습니다.
-- **백엔드**　팀의 공통 게임 엔진과 지갑을 활용해 개별 게임의 종료 판정과 보상 정산을 구현했습니다.
-- **데이터 처리**　두더지 게임의 타격 로그를 수집해 매크로 의심 패턴을 탐지하고, 운영자가 확정한 기록을 서버 로그·정산 내역과 대조해 일별 통계에 반영했습니다.
+저는 **공원과 VR에서 이동하고 게임에 참여하는 기능**을 만들었습니다. 붕어빵과 꼬치왕을 구현하고, 개별 게임의 종료와 보상 처리를 팀의 공통 엔진과 지갑에 연결했습니다. 서비스 공개 후에는 높은 점수가 어떻게 나왔는지 운영자가 확인할 수 있도록 두더지 게임의 타격 기록을 수집했습니다.
+
+[매크로 탐지](#게임-매크로-탐지) · [보상 정산](#미니게임-보상-정산) · [공원 이동과 렌더링](#실시간-공원-상태-전송) · [붕어빵 미니게임](#붕어빵-미니게임)
+
+## 문제 해결
 
 ### 게임 매크로 탐지
 
-**최고점만으로 매크로를 판단할 수 있을까요?** 팀이 두더지 출현 순서를 재현하자 검토한 세 판 모두 이론상 최고점과 일치했습니다. 운영자가 숙련된 플레이와 자동 입력을 구분할 수 있도록 **일반·스피드 두더지에서 타격 시점과 반복 패턴**을 기록했습니다.
+**세 판 모두 최고점이라면 매크로일까요?** 팀이 두더지 출현 순서를 재현해 보니 검토한 세 판 모두 이론상 최고점과 일치했습니다. 점수만으로는 숙련된 플레이와 자동 입력을 구분하기 어려웠습니다.
 
-| 단계 | 직접 구현한 내용 |
+저는 일반·스피드 두더지에서 **표적이 나타난 뒤 얼마나 빨리, 얼마나 정확하게 쳤는지**를 운영자가 확인할 수 있게 했습니다.
+
+| 단계 | 구현한 기능 |
 | --- | --- |
-| [타격 기록 수집](frontend/src/features/arcade/moleObservations.ts) | 타격을 묶어 전송하고 [서버에서 판과 회원을 대조](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java)했습니다. 기록 전송에 실패해도 게임 진행과 점수 정산은 이어집니다. |
-| [판별 기준 보완](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignals.java) | 화면에 보이지 않는 표적을 친 기록을 남겼습니다. 팀의 분석 규칙에 여러 구간에서 반복되는 짧은 반응과 스피드 모드에서 빠르고 정확한 타격이 이어지는 패턴을 추가했습니다. |
-| [관리자 화면](frontend/src/features/admin/MoleReviewPanel.tsx) | 최근 30일간의 신호를 회원별로 모았습니다. 운영자가 닉네임으로 검색해 [해당 판의 타격 기록](frontend/src/features/admin/AdminMacroAnalysisPage.tsx)을 시간순으로 확인할 수 있습니다. |
+| [기록 수집](frontend/src/features/arcade/moleObservations.ts) | 타격을 묶어 전송하고 [서버에서 판과 회원을 대조](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java)했습니다. 로그 전송이 실패해도 게임과 정산은 계속됩니다. |
+| [패턴 탐지](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignals.java) | 화면에 보이지 않는 함정 표적을 친 기록을 남겼습니다. 여러 구간에서 짧은 반응 시간이 반복되거나 스피드 모드에서 빠르고 정확한 타격이 이어지는 패턴을 팀의 탐지 규칙에 추가했습니다. |
+| [운영자 검토](frontend/src/features/admin/MoleReviewPanel.tsx) | 최근 30일간의 의심 신호를 회원별로 모으고 [해당 판의 타격 내역](frontend/src/features/admin/AdminMacroAnalysisPage.tsx)을 시간순으로 보여 줬습니다. |
 
-**탐지와 통계 반영을 분리했습니다.** 의심 신호만으로 자동 제재하지 않습니다. 운영자가 확정한 함정 표적 기록을 서버 로그 및 정산 내역과 대조해 **게임 종류·판 ID·회원 ID**가 모두 일치할 때만 해당 회원을 [두더지 내부 일별 통계](analytics/scripts/mole_review.py)에서 제외했습니다.
+의심 신호만으로 이용자를 제재하지 않습니다. 운영자가 확정한 함정 표적 기록의 **게임 종류·판 ID·회원 ID**가 서버 로그 및 정산 내역과 모두 일치할 때만 해당 회원을 [두더지 내부 일별 통계](analytics/scripts/mole_review.py)에서 제외했습니다.
 
 <details>
-<summary><strong>매크로 분석 관리자 화면과 검증 범위 보기</strong></summary>
+<summary><strong>매크로 분석 화면과 판별 기준을 점검한 방법</strong></summary>
 
 [![테스트 회원의 최근 의심 판, 함정 표적 기록과 타이밍 근거를 보여 주는 두더지 관리자 화면](assets/readme/mole-review.jpg)](assets/readme/mole-review.jpg)
 
-팀은 붕어빵 최고점이 급상승했을 때 [빵을 뒤집기까지 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)도 분석했습니다.
+위 화면은 테스트 회원으로 검색과 상세 조회를 확인한 예시입니다. 실제 운영 기록으로는 [스피드 모드의 지속 고속 적중 기준](docs/mole-audit.md#L47-L50)을 의심 기록 1판과 비교 기록 6판으로 예비 점검했습니다. 다음 날 키보드로 진행한 16판에서는 새 신호가 없었습니다. 입력 주체가 확인되지 않아 이 결과로 오탐률을 계산할 수는 없습니다.
 
-두더지 관리자 화면은 테스트 데이터로 회원 검색부터 의심 판 상세 조회까지 확인했습니다. 운영 환경에서 숙련자의 플레이를 얼마나 자주 잘못 표시하는지는 추가 검증 과제입니다.
+팀은 붕어빵 최고점이 급상승했을 때 [빵을 뒤집기까지 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)도 분석했습니다.
 
 [운영 검토 기준](docs/mole-audit.md) · [관리자 화면 테스트](frontend/tests/e2e/admin-mole-audit.spec.ts) · [판별 규칙 테스트](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignalsTests.java) · [집계 제외 테스트](analytics/scripts/test_mole_review.py)
 
 </details>
 
-### 인덱스와 집계 캐시
+<details>
+<summary><strong>운영자 조회가 겹칠 때 30일치 기록을 한 번만 집계하는 방법</strong></summary>
 
-**랭킹은 잠시 재사용해도 되지만, 방금 받은 보상은 다음 정산에 바로 반영해야 합니다.** 데이터가 바뀌는 시점과 조회 목적에 따라 처리 방식을 나눴습니다.
+[서버](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java#L77-L98)는 같은 게임의 함정 표적 집계 결과를 인스턴스별로 **30초간** 재사용합니다. 동시에 요청해도 하나의 집계를 공유하며, 조회가 실패하면 [다음 요청에서 다시 조회](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleAuditServiceTests.java)합니다.
 
-| 조회 대상 | 구현한 방식 | 기준을 정한 이유 |
-| --- | --- | --- |
-| [일일 보상 원장](backend/src/main/resources/db/migration/V134__add_wallet_transactions_daily_budget_index.sql) | MySQL에 `(wallet_id, created_at)` 복합 인덱스를 추가했습니다. | [지급액을 합산](backend/src/main/java/com/ssafy/ontop/minigame/service/MinigameRewardBudget.java#L15-L27)할 때 지갑을 먼저 특정하고 한국 시간 기준 하루 범위로 거래를 조회합니다. |
-| [점프맵 랭킹](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshot.java) | 상위 50명과 회원별 순위를 최대 **2분**간 공유합니다. | 개인 최고 기록이 바뀌면 [저장 직후 캐시를 비워](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JdbcJumpmapStore.java#L309-L313) 다음 조회에 새 순위를 반영합니다. |
-| [두더지 의심 회원](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java#L77-L98) | 서버 인스턴스별로 같은 게임의 함정 표적 집계를 **30초**간 재사용합니다. | 운영자들이 동시에 조회해도 최근 30일치 로그를 한 번만 집계합니다. |
-
-[랭킹 테스트](backend/src/test/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshotTests.java#L119-L148)에서는 최초 조회와 캐시 만료 직후에 각각 **32개 요청**을 동시에 보내고, 집계가 매번 **한 번씩만** 실행되는지 확인합니다. [탐지 집계 테스트](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleAuditServiceTests.java)에서는 DB 조회가 실패하면 다음 요청에서 다시 조회하는지 검사합니다.
+</details>
 
 ### 미니게임 보상 정산
 
-**오늘 받을 수 있는 보상이 5냥 남았는데 두 판이 동시에 끝나면 어떻게 될까요?** 틀린 그림 찾기에서 다른 미니게임의 지급액까지 합쳐 하루 **1,000냥**을 넘지 않도록 팀의 공통 보상 정책을 적용했습니다.
+점수는 엽전으로 바뀌어 지갑에 쌓입니다. 두더지와 틀린 그림 찾기 등 여러 게임이 하루 **1,000냥** 한도를 공유합니다. **5냥만 더 받을 수 있을 때 두 판의 정산 요청이 동시에 도착하면 어떻게 될까요?**
+
+[정산 트랜잭션](backend/src/main/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceRewards.java#L36-L58)에서 회원의 지갑을 먼저 잠그고, 판 ID로 기존 지급 내역을 확인했습니다. 새 보상은 남은 한도 안에서 지급하고 잔액과 원장을 함께 갱신합니다.
 
 | MySQL 통합 테스트 조건 | 기대 결과 |
 | --- | --- |
 | 두더지로 995냥을 받은 뒤 틀린 그림 찾기 두 판에서 72냥과 108냥을 동시에 요청 | 두 판 합계 **5냥**만 지급하고, 지갑 잔액은 **1,000냥**, 추가 원장 기록은 **1건** |
 | 같은 두 판의 정산을 다시 요청 | 각 판의 지급액은 그대로 유지되고 추가 지급은 **0냥** |
 
-[정산 트랜잭션](backend/src/main/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceRewards.java#L36-L58)에서 회원의 지갑을 먼저 잠그고, 판 ID로 만든 키를 사용해 기존 지급 내역을 확인했습니다. 새로 지급할 때는 남은 한도 안에서 지갑 잔액과 원장을 함께 갱신합니다.
+지급할 때마다 확인하는 일일 합계에는 **지갑 ID와 거래 시각을 묶은 MySQL 복합 인덱스**를 추가했습니다. 반면 점프맵 랭킹은 최대 2분간 재사용하되 개인 최고 기록이 바뀌면 즉시 캐시를 비웁니다.
+
+<details>
+<summary><strong>지갑 원장 인덱스와 랭킹 캐시의 갱신 기준</strong></summary>
+
+| 조회 대상 | 구현한 방식 | 기준을 정한 이유 |
+| --- | --- | --- |
+| [일일 보상 원장](backend/src/main/resources/db/migration/V134__add_wallet_transactions_daily_budget_index.sql) | MySQL에 `(wallet_id, created_at)` 복합 인덱스를 추가했습니다. | [지급액을 합산](backend/src/main/java/com/ssafy/ontop/minigame/service/MinigameRewardBudget.java#L15-L27)할 때 지갑을 먼저 특정하고 한국 시간 기준 하루 범위로 거래를 조회합니다. |
+| [점프맵 랭킹](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshot.java) | 상위 50명과 회원별 순위를 최대 **2분**간 공유합니다. | 개인 최고 기록이 바뀌면 [저장 직후 캐시를 비워](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JdbcJumpmapStore.java#L309-L313) 다음 조회에 새 순위를 반영합니다. |
+
+[랭킹 테스트](backend/src/test/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshotTests.java#L119-L148)에서는 최초 조회와 캐시 만료 직후에 각각 **32개 요청**을 동시에 보내고, 집계가 매번 **한 번씩만** 실행되는지 확인합니다.
 
 [동시 요청·재시도 테스트](backend/src/test/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceMySqlTests.java#L45-L68) · [게임별 합산 대상과 한국 날짜 경계 테스트](backend/src/test/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceMySqlTests.java#L70-L118)
 
+</details>
+
+협동 게임 **꼬치왕**에서는 두 사람 중 한 명에게만 보상이 지급되는 상황도 막아야 했습니다. 경기 ID와 결과를 대조하고 두 사람의 보상을 한 트랜잭션으로 지급했습니다.
+
+<details>
+<summary><strong>꼬치왕 · 서버 재시작 후에도 미정산 경기를 복구하는 방법</strong></summary>
+
+꼬치왕에서 요리사와 서빙 담당이 같은 주문을 보도록 [서버에서 주문 접수·조리·전달 상태](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/domain/SkewerCoopMatch.java)를 관리했습니다.
+
+경기 진행 중 저장 작업이 지연되면 다른 플레이어의 조작 처리까지 늦어질 수 있습니다. 반대로 결과를 메모리에만 두면 서버 재시작 시 정산 대상을 잃을 수 있습니다.
+
+- **경기 진행과 저장 분리**　[게임 엔진](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/service/SkewerCoopEngine.java)은 종료 결과를 큐에 넣고 별도 작업자가 [디스크에 정산 기록](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/repository/SkewerCoopResultJournal.java)을 남깁니다. 서버가 재시작되면 디스크에 기록된 미정산 경기를 다시 불러옵니다.
+- **재시도와 중복 방지**　[정산 서비스](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/service/SkewerCoopSettlementService.java)는 정산 실패 후 5초가 지나면 재시도합니다. [DB 저장 단계](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/repository/JdbcSkewerCoopResultStore.java#L80-L115)에서는 경기 ID와 결과 해시를 확인하고 지급 내역이 없으면 두 건을 한 트랜잭션으로 처리합니다. 이미 두 건이면 건너뛰고, 한 건만 있으면 불일치로 처리합니다.
+
+[재시작 복구 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/SkewerCoopResultJournalTests.java) · [정산 저장 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/JdbcSkewerCoopResultStoreTests.java)
+
+</details>
+
+<details>
+<summary><strong>흑백수사에서 마지막 상대가 기권하면 보상이 누락되는 문제</strong></summary>
+
+마지막 상대가 기권하면 화면에는 승자가 표시됐지만 정산 검증에서 거절되는 경우가 있었습니다. 경기 종료와 기권 시각을 따로 읽으면서 **기권 시각이 경기 종료 시각보다 늦게** 기록될 수 있었습니다.
+
+[기권 처리 시각을 한 번만 읽어](backend/src/main/java/com/ssafy/ontop/game/davinci/service/DavinciEngine.java#L150-L157) 두 기록에 함께 사용했습니다. [2~4인 경기 회귀 테스트](backend/src/test/java/com/ssafy/ontop/game/result/persistence/DavinciForfeitSettlementTests.java)에서는 기권 요청이 반복돼도 정산이 한 번만 이뤄지고 참가비로 묶인 금액이 모두 해제되는지 확인합니다.
+
+> **4인 경기 테스트**　각자 100엽전에서 참가비 5엽전을 걸고 세 명이 기권하면, 승자는 **115엽전**, 기권자는 각각 **95엽전**을 보유해야 합니다. 네 사람의 잔액 합계는 경기 전과 같은 **400엽전**입니다.
+
+</details>
+
 ### 실시간 공원 상태 전송
+
+게임을 마치고 광장으로 돌아오면 같은 채널의 이용자들이 서로의 움직임을 봅니다. [서버](backend/src/main/java/com/ssafy/ontop/table/service/TableHub.java#L3057-L3086)는 한 번의 WebSocket 방송에 필요한 공통 상태를 JSON으로 한 번만 변환해 공유하고, 이동을 요청한 사람에게만 요청 ID를 담은 응답을 따로 보냅니다.
+
+서버가 위치를 보내도 브라우저가 화면을 그리지 못하면 캐릭터는 멈춰 보입니다. 실제로 **공원이 보인 직후 첫걸음이 늦어지는 문제**가 있었습니다. CPU 실행 기록을 보니 표지판 8개의 모양과 글자 텍스처를 한꺼번에 만드는 데 약 280ms가 걸렸고, 첫 이동에 필요한 셰이더도 그때 준비됐습니다.
+
+입구에서 가까운 표지판부터 만들고 첫 이동에 필요한 셰이더를 미리 준비했습니다.
+
+모의 API·WebSocket 환경에서 3회 측정한 중앙값을 비교하니 **키 입력 후 첫 이동은 146ms에서 55ms로 빨라졌지만, 공원 첫 표시는 약 1초 늦어졌습니다.**
+
+<details>
+<summary><strong>채널 30명 전송 테스트와 네트워크 지연 시 경로 보존</strong></summary>
 
 - **공통 상태 전송**　[WebSocket 방송](backend/src/main/java/com/ssafy/ontop/table/service/TableHub.java#L3057-L3086)에 쓸 공통 상태를 JSON으로 한 번만 변환해 같은 채널에 전달했습니다. 이동을 요청한 본인에게는 요청 ID를 담은 응답을 따로 보냅니다. [30명 접속을 가정한 테스트](backend/src/test/java/com/ssafy/ontop/table/WorldBroadcastTests.java#L57-L105)에서 같은 채널의 같은 방송에만 JSON을 재사용하는지 검증했습니다.
 - **전송 지연 시 경로 보존**　마지막 위치만 보내면 서버가 중간 착지나 방향 전환을 확인할 수 없습니다. [아직 보내지 않은 경로가 64개 지점에 이르거나 물리 계산 시간이 100ms 쌓이면](frontend/src/network/localMovementPrediction.ts#L433-L445) 이동 예측을 잠시 멈춥니다. 전송을 재개하면 보존한 경로부터 보냅니다. [경로 보존 테스트](frontend/tests/unit/fenceMovementPaths.test.ts)
 
-### 공원과 VR 조작
+</details>
 
-[첫 이동 응답을 146 ms에서 55 ms로 줄인 과정과 초기 로딩 시간의 변화](#문제-해결)
+<details>
+<summary><strong>첫 진입 성능 측정 조건과 로딩 시간 비교</strong></summary>
 
-- **참가와 관전**　정문과 시설의 배치를 조정하고 공원 지형과 서버의 이동 경계를 맞췄습니다. [테이블 상태에 따라](frontend/src/features/tableLobby/tableInteraction.ts) 참가와 관전을 구분하고, 캐릭터가 의자에 앉은 뒤 게임 선택 화면을 열도록 순서를 정했습니다.
-- **이동과 회전**　[왼쪽 스틱 입력](frontend/src/features/parkXR/movement.ts)을 시선 기준으로 변환해 PC와 같은 이동 요청을 보냅니다. 스냅 회전 모드에서는 스틱을 중앙으로 되돌려야 다음 회전이 가능하도록 했습니다. [점프와 착지](frontend/src/features/jumpmap/xrFeedback.ts)는 진동으로 구분했습니다.
-- **앉아서 하는 VR**　[처음 측정한 머리 높이](frontend/src/features/parkXR/comfort.ts#L53-L61)와 목표 눈높이의 차이만큼 시점을 보정했습니다. 예를 들어 앉은 상태의 헤드셋 높이가 1.0 m이면 0.65 m를 더하고, 이후 고개를 20 cm 숙이면 화면 속 눈높이도 1.65 m에서 1.45 m로 낮아집니다. [자세 보정 테스트](frontend/tests/unit/xrComfort.test.ts)
+입구에서 **20 m 이내의 [표지판](frontend/park-renewal-preview/DirectionSigns.tsx)**을 먼저 만들고 [먼 시설](frontend/park-renewal-preview/live/FacilityOnApproach.tsx)은 가까이 갈 때 생성했습니다. 첫 이동에 필요한 [재질의 셰이더](frontend/src/world/entryProgramProbes.ts)만 골라 공원을 표시하기 전에 준비했습니다.
+
+| 첫 진입 시 측정 항목 | 변경 전 | 변경 후 |
+| --- | ---: | ---: |
+| **이동 키 입력 → 첫 이동 렌더링** | **146 ms** | **55 ms** |
+| 입장 후 3초간 프레임 간격의 95백분위수 | 200.5 ms | 65.6 ms |
+| 입장 후 3초간 프레임 간격이 100 ms를 넘은 횟수 | 7회 | 1회 |
+| 채널 입장 요청 → 공원 표시 | 2.185초 | 3.160초 |
+| 채널 입장 요청 → 첫 이동 렌더링 | 2.821초 | 3.405초 |
+
+프로젝트 당시 Chrome 1440×900, DPR 1, Intel Arc 환경에서 실제 맵과 정적 파일, 모의 API와 WebSocket을 사용했습니다. HTTP 캐시를 끄고 버전별로 새 브라우저에서 3회 측정한 중앙값입니다. 프레임 간격은 회차별 95백분위수의 중앙값입니다.
+
+이동 키를 누른 뒤 캐릭터가 수평으로 1 cm 이상 이동한 첫 렌더링이 끝날 때까지를 응답 시간으로 잡았습니다. 실제 인증·DB·외부 네트워크 지연은 포함하지 않았습니다.
+
+[측정 기록과 변경 내역](docs/integration/park-entry-frame-budget-20261122.md) · [셰이더 준비 테스트](frontend/tests/unit/entryProgramProbes.test.ts)
+
+</details>
+
+## 시스템 아키텍처
+
+[![Vercel과 S3·CloudFront에서 웹과 모델을 받은 PC·VR 브라우저가 Nginx를 통해 Spring Boot에 연결되고, 앱 서버는 WireGuard로 별도 MySQL 서버에 접근합니다.](assets/readme/architecture.png)](assets/readme/architecture.png)
+
+**한 판의 오목이 끝나기까지**
+
+1. **공원 입장** — 브라우저가 웹 앱과 3D 모델을 불러옵니다. 서버는 입장 시 정원을 다시 확인하고, 설정된 채널 수 한도 안에서 미리 [새 채널을 엽니다](docs/dynamic-channels.md).
+2. **참가와 관전** — 이동과 착석, 착수 결과를 WebSocket으로 공유합니다. 관전자는 돌을 놓는 대신 [위치 표시와 채팅](frontend/src/game/omok/spectatorEvents.ts)으로 다음 수를 제안합니다.
+3. **경기 종료** — 서버가 승패를 판정하고 경기 결과와 엽전 거래를 MySQL에 기록합니다. 팀은 [행동 로그](docs/behavior-log.md)를 따로 수집해 [이용 흐름을 분석](analytics/README.md)했습니다.
+
+[앱 서버 구성](infra/app/README.md) · [운영 DB 구성](infra/prod-db/README.md) · [빌드와 배포](infra/ci/README.md)
+
+## 기술 스택
+
+| 영역 | 주요 기술 | 사용한 곳 |
+| --- | --- | --- |
+| 웹 클라이언트 | <img src="assets/readme/react.png" height="22" alt="React" /> <img src="assets/readme/typescript.png" height="22" alt="TypeScript" /> | 공원 UI, 테이블 상호작용, 경기 상태 표시 |
+| 3D · VR | <img src="assets/readme/threejs.png" height="22" alt="Three.js" /> <img src="assets/readme/blender.png" height="22" alt="Blender" /> | React Three Fiber로 장면 구성, WebXR 입력 처리, GLB 모델 제작과 애니메이션 |
+| 게임 서버 | <img src="assets/readme/java.png" height="22" alt="Java 21" /> <img src="assets/readme/spring.png" height="22" alt="Spring Boot 3.5" /> | REST API, WebSocket 통신, 경기 진행과 승패 판정 |
+| 데이터 | <img src="assets/readme/mysql.png" height="22" alt="MySQL 8.4" /> | 경기 결과, 지갑과 엽전 거래 내역 저장 |
+| 배포 · 운영 | <img src="assets/readme/vercel.png" height="22" alt="Vercel" /> <img src="assets/readme/nginx.png" height="22" alt="Nginx" /> <img src="assets/readme/docker.png" height="22" alt="Docker" /> <img src="assets/readme/jenkins.png" height="22" alt="Jenkins" /> | 웹 배포, 요청 라우팅, 서버 빌드와 배포 자동화 |
+
+## 팀 구성
+
+| 팀원 | 역할 | 주요 담당 업무 |
+| --- | --- | --- |
+| 임건애 | 팀장 · Infra | 개발·운영 환경 구축, 채널 운영, 배포 검증과 복구 |
+| 박재욱 | PM | 미니게임 규칙과 보상 기획, 타격 타이밍 분석, 공원 길 안내와 게임 검증 |
+| **최상진** | **FE · BE 구현 병행** | **공원·VR, 렌더링 최적화, 두더지 매크로 탐지, 랭킹·보상 집계, 미니게임·협동 게임** |
+| 장대산 | BE | 게임 엔진과 실시간 액션·정산 연결, 공원 이동 충돌 처리, 공지와 NPC 판단 로직 |
+| 장미지 | BE | 게임 엔진, 참가비와 지갑 정산, 랭킹과 추첨 |
+| 이경호 | Data | 행동 로그 수집과 분석, 공용 캐릭터 몸체, 옷장과 의상 |
 
 ### 붕어빵 미니게임
 
 [6칸 조리대와 주문 화면](frontend/src/features/bungeoppang/BungeoppangHudV5.tsx)을 구현하고 재료 선택부터 굽기, 손님에게 전달하기, 결과 확인까지 [게임 상태와 서버 API](frontend/src/features/bungeoppang/store.ts)를 연결했습니다.
 
+<details>
+<summary><strong>손님 순서에 따른 감점, 서버 시각 보정, 정산 응답 유실 처리</strong></summary>
+
 - **대기 순서와 감점**　예를 들어 첫 번째 손님보다 네 번째 손님에게 먼저 붕어빵을 주면 5점을 차감합니다. 첫 번째 손님이 계속 기다리더라도 같은 주문으로 다시 감점하지 않습니다. [화면](frontend/src/features/bungeoppang/rulesV5.ts#L86-L93)과 [서버](backend/src/main/java/com/ssafy/ontop/minigame/service/BungeoppangV5Rules.java#L132-L143)에서 같은 기준으로 도착 순서를 계산하고, 이미 감점한 주문 ID를 기록했습니다. [중복 감점 테스트](frontend/tests/unit/bungeoppangV5.test.ts#L29-L44)
 - **종료 직전의 주문**　PC 시계가 서버와 다르면 화면에 시간이 남아도 주문 전달이 거절될 수 있었습니다. [서버 시각에 요청 왕복 시간의 절반을 더해](frontend/src/features/bungeoppang/serverTime.ts#L25-L29) 응답을 받은 시각을 추정하고, 카운트다운과 조리 기록에 같은 시간 기준을 적용했습니다.
 - **결과 화면 복구**　게임 종료 응답을 받지 못하면 [서버에 확정된 결과를 다시 조회](frontend/src/features/bungeoppang/serviceV5.ts#L171-L183)합니다. [이전 버전의 개발 서버 검증](frontend/docs/BUNGEOPPANG_V4_DEV_VERIFICATION.md)에서는 종료 직전 주문을 전달한 뒤 응답을 끊어도 결과 화면과 지갑 잔액이 일치했고, 같은 완료 요청을 동시에 **3건** 다시 보내도 **추가 지급은 0냥**이었습니다.
 
-### 협동 게임과 보상 정산
+</details>
 
-꼬치왕에서 요리사와 서빙 담당이 같은 주문을 보도록 [서버에서 주문 접수·조리·전달 상태](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/domain/SkewerCoopMatch.java)를 관리했습니다. 경기 종료 후 두 사람의 보상을 한 번씩만 지급하도록 [정산과 재시도](#문제-해결)를 구현했습니다.
+### 추가 기여
 
-### 게임과 공원 시설별 기여
+<details>
+<summary><strong>공원과 VR 조작 · 착석, 이동, 눈높이 보정</strong></summary>
+
+- **참가와 관전**　정문과 시설의 배치를 조정하고 공원 지형과 서버의 이동 경계를 맞췄습니다. [테이블 상태에 따라](frontend/src/features/tableLobby/tableInteraction.ts) 참가와 관전을 구분하고, 캐릭터가 의자에 앉은 뒤 게임 선택 화면을 열도록 순서를 정했습니다.
+- **이동과 회전**　[왼쪽 스틱 입력](frontend/src/features/parkXR/movement.ts)을 시선 기준으로 변환해 PC와 같은 이동 요청을 보냅니다. 스냅 회전 모드에서는 스틱을 중앙으로 되돌려야 다음 회전이 가능하도록 했습니다. [점프와 착지](frontend/src/features/jumpmap/xrFeedback.ts)는 진동으로 구분했습니다.
+- **앉아서 하는 VR**　[처음 측정한 머리 높이](frontend/src/features/parkXR/comfort.ts#L53-L61)와 목표 눈높이의 차이만큼 시점을 보정했습니다. 예를 들어 앉은 상태의 헤드셋 높이가 1.0 m이면 0.65 m를 더하고, 이후 고개를 20 cm 숙이면 화면 속 눈높이도 1.65 m에서 1.45 m로 낮아집니다. [자세 보정 테스트](frontend/tests/unit/xrComfort.test.ts)
+
+</details>
 
 <details>
 <summary><strong>보드게임과 미니게임</strong> · 수패마루, 주사위 한 판, 돌탑 생존전, 틀린 그림 찾기 등</summary>
@@ -199,87 +307,11 @@
 
 </details>
 
-## 문제 해결
+## 회고와 개선 방향
 
-### 1. 공원은 보이는데 첫걸음이 늦어지는 문제
+키 입력부터 재면 첫걸음은 91ms 빨라졌습니다. 하지만 입장 요청부터 첫 이동까지는 **2.821초에서 3.405초로 길어졌습니다.** 사용자가 실제로 기다린 시간을 보려면 측정을 더 일찍 시작해야 했습니다.
 
-공원이 보인 직후 이동 키를 누르면 화면이 멈칫했습니다. CPU 실행 기록을 확인하니 **표지판 8개의 모양과 글자 텍스처를 한꺼번에 만드는 데 약 280 ms**가 걸렸고, 첫 이동에 필요한 일부 셰이더도 이때 처음 준비됐습니다.
-
-입구에서 **20 m 이내의 [표지판](frontend/park-renewal-preview/DirectionSigns.tsx)**을 먼저 만들고 [먼 시설](frontend/park-renewal-preview/live/FacilityOnApproach.tsx)은 가까이 갈 때 생성했습니다. 첫 이동에 필요한 [재질의 셰이더](frontend/src/world/entryProgramProbes.ts)만 골라 공원을 표시하기 전에 준비했습니다.
-
-| 첫 진입 시 측정 항목 | 변경 전 | 변경 후 |
-| --- | ---: | ---: |
-| **이동 키 입력 → 첫 이동 렌더링** | **146 ms** | **55 ms** |
-| 입장 후 3초간 프레임 간격의 95백분위수 | 200.5 ms | 65.6 ms |
-| 입장 후 3초간 프레임 간격이 100 ms를 넘은 횟수 | 7회 | 1회 |
-| 채널 입장 요청 → 공원 표시 | 2.185초 | 3.160초 |
-| 채널 입장 요청 → 첫 이동 렌더링 | 2.821초 | 3.405초 |
-
-**키 입력 후 반응 시간은 약 62% 줄었고, 공원 첫 표시는 약 1초 늦어졌습니다.** 준비 작업 일부를 입장 단계로 옮긴 결과입니다. 다음 개선 과제는 첫 조작의 응답성을 유지하면서 입장 대기 시간을 줄이는 것입니다.
-
-<details>
-<summary>측정 조건과 지표 정의</summary>
-
-프로젝트 당시 Chrome 1440×900, DPR 1, Intel Arc 환경에서 실제 맵과 정적 파일, 모의 API와 WebSocket을 사용했습니다. HTTP 캐시를 끄고 버전별로 새 브라우저에서 3회 측정한 중앙값입니다. 프레임 간격은 회차별 95백분위수의 중앙값입니다.
-
-이동 키를 누른 뒤 캐릭터가 수평으로 1 cm 이상 이동한 첫 렌더링이 끝날 때까지를 응답 시간으로 잡았습니다. 실제 인증·DB·외부 네트워크 지연은 포함하지 않았습니다.
-
-[측정 기록과 변경 내역](docs/integration/park-entry-frame-budget-20261122.md) · [셰이더 준비 테스트](frontend/tests/unit/entryProgramProbes.test.ts)
-
-</details>
-
-### 2. 꼬치왕 정산을 다시 시도해도 두 사람에게 한 번씩만 지급하기
-
-경기 진행 중 저장 작업이 지연되면 다른 플레이어의 조작 처리까지 늦어질 수 있습니다. 반대로 결과를 메모리에만 두면 서버 재시작 시 정산 대상을 잃을 수 있습니다.
-
-- **경기 진행과 저장 분리**　[게임 엔진](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/service/SkewerCoopEngine.java)은 종료 결과를 큐에 넣고 별도 작업자가 [디스크에 정산 기록](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/repository/SkewerCoopResultJournal.java)을 남깁니다. 서버가 재시작되면 디스크에 기록된 미정산 경기를 다시 불러옵니다.
-- **재시도와 중복 방지**　[정산 서비스](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/service/SkewerCoopSettlementService.java)는 정산 실패 후 5초가 지나면 재시도합니다. [DB 저장 단계](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/repository/JdbcSkewerCoopResultStore.java#L80-L115)에서는 경기 ID와 결과 해시를 확인하고 지급 내역이 없으면 두 건을 한 트랜잭션으로 처리합니다. 이미 두 건이면 건너뛰고, 한 건만 있으면 불일치로 처리합니다.
-
-[재시작 복구 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/SkewerCoopResultJournalTests.java) · [정산 저장 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/JdbcSkewerCoopResultStoreTests.java)
-
-<details>
-<summary><strong>3. 흑백수사에서 마지막 상대가 기권하면 보상이 누락되는 문제</strong></summary>
-
-마지막 상대가 기권하면 화면에는 승자가 표시됐지만 정산 검증에서 거절되는 경우가 있었습니다. 경기 종료와 기권 시각을 따로 읽으면서 **기권 시각이 경기 종료 시각보다 늦게** 기록될 수 있었습니다.
-
-[기권 처리 시각을 한 번만 읽어](backend/src/main/java/com/ssafy/ontop/game/davinci/service/DavinciEngine.java#L150-L157) 두 기록에 함께 사용했습니다. [2~4인 경기 회귀 테스트](backend/src/test/java/com/ssafy/ontop/game/result/persistence/DavinciForfeitSettlementTests.java)에서는 기권 요청이 반복돼도 정산이 한 번만 이뤄지고 참가비로 묶인 금액이 모두 해제되는지 확인합니다.
-
-> **4인 경기 테스트**　각자 100엽전에서 참가비 5엽전을 걸고 세 명이 기권하면, 승자는 **115엽전**, 기권자는 각각 **95엽전**을 보유해야 합니다. 네 사람의 잔액 합계는 경기 전과 같은 **400엽전**입니다.
-
-</details>
-
-## 기술 스택
-
-| 영역 | 주요 기술 | 사용한 곳 |
-| --- | --- | --- |
-| 웹 클라이언트 | <img src="assets/readme/react.png" height="22" alt="React" /> <img src="assets/readme/typescript.png" height="22" alt="TypeScript" /> | 공원 UI, 테이블 상호작용, 경기 상태 표시 |
-| 3D · VR | <img src="assets/readme/threejs.png" height="22" alt="Three.js" /> <img src="assets/readme/blender.png" height="22" alt="Blender" /> | React Three Fiber로 장면 구성, WebXR 입력 처리, GLB 모델 제작과 애니메이션 |
-| 게임 서버 | <img src="assets/readme/java.png" height="22" alt="Java 21" /> <img src="assets/readme/spring.png" height="22" alt="Spring Boot 3.5" /> | REST API, WebSocket 통신, 경기 진행과 승패 판정 |
-| 데이터 | <img src="assets/readme/mysql.png" height="22" alt="MySQL 8.4" /> | 경기 결과, 지갑과 엽전 거래 내역 저장 |
-| 배포 · 운영 | <img src="assets/readme/vercel.png" height="22" alt="Vercel" /> <img src="assets/readme/nginx.png" height="22" alt="Nginx" /> <img src="assets/readme/docker.png" height="22" alt="Docker" /> <img src="assets/readme/jenkins.png" height="22" alt="Jenkins" /> | 웹 배포, 요청 라우팅, 서버 빌드와 배포 자동화 |
-
-## 시스템 아키텍처
-
-[![Vercel과 S3·CloudFront에서 웹과 모델을 받은 PC·VR 브라우저가 Nginx를 통해 Spring Boot에 연결되고, 앱 서버는 WireGuard로 별도 MySQL 서버에 접근합니다.](assets/readme/architecture.png)](assets/readme/architecture.png)
-
-**한 판의 오목이 끝나기까지**
-
-1. **공원 입장** — 브라우저가 웹 앱과 3D 모델을 불러옵니다. 서버는 입장 시 정원을 다시 확인하고, 설정된 채널 수 한도 안에서 미리 [새 채널을 엽니다](docs/dynamic-channels.md).
-2. **참가와 관전** — 이동과 착석, 착수 결과를 WebSocket으로 공유합니다. 관전자는 돌을 놓는 대신 [위치 표시와 채팅](frontend/src/game/omok/spectatorEvents.ts)으로 다음 수를 제안합니다.
-3. **경기 종료** — 서버가 승패를 판정하고 경기 결과와 엽전 거래를 MySQL에 기록합니다. 팀은 [행동 로그](docs/behavior-log.md)를 따로 수집해 [이용 흐름을 분석](analytics/README.md)했습니다.
-
-[앱 서버 구성](infra/app/README.md) · [운영 DB 구성](infra/prod-db/README.md) · [빌드와 배포](infra/ci/README.md)
-
-## 팀 구성
-
-| 팀원 | 역할 | 주요 담당 업무 |
-| --- | --- | --- |
-| 임건애 | 팀장 · Infra | 개발·운영 환경 구축, 채널 운영, 배포 검증과 복구 |
-| 박재욱 | PM | 미니게임 규칙과 보상 기획, 타격 타이밍 분석, 공원 길 안내와 게임 검증 |
-| **최상진** | **FE · BE 구현 병행** | **공원·VR, 렌더링 최적화, 두더지 매크로 탐지, 랭킹·보상 집계, 미니게임·협동 게임** |
-| 장대산 | BE | 게임 엔진과 실시간 액션·정산 연결, 공원 이동 충돌 처리, 공지와 NPC 판단 로직 |
-| 장미지 | BE | 게임 엔진, 참가비와 지갑 정산, 랭킹과 추첨 |
-| 이경호 | Data | 행동 로그 수집과 분석, 공용 캐릭터 몸체, 옷장과 의상 |
+다음에는 저사양 PC와 VR 기기에서도 입장부터 첫 이동까지 구간별로 시간을 재고, 첫 조작의 반응성을 유지하면서 대기 시간을 줄이려 합니다. 매크로 탐지에서도 실제 입력 주체를 확인한 기록을 모아 숙련자의 플레이를 잘못 표시하는 비율을 측정하고 싶습니다.
 
 ## 실행과 검증
 
