@@ -6,8 +6,11 @@
 
 **친구가 앉은 돌탁자가 게임방이 되는 3D 멀티플레이 공원**
 
-**삼성 청년 SW · AI 아카데미(SSAFY) 15기 자율 프로젝트 우수상**<br>
+🏆 **삼성 청년 SW · AI 아카데미(SSAFY) 15기 자율 프로젝트 우수상**<br>
 2026.11.03 첫 배포　·　6인 팀 밀레니엄 베이비 (B105)
+
+**실제 서비스 운영**　공원 입장 **428개 계정**　·　게임 참여 **315개 계정**　·　누적 가입 **443개 계정**<br>
+<sub>2026.11.18 13:39 KST 기준 고유 계정 수입니다. 입장·참여는 10월 29일부터 집계했고 누적 가입에는 탈퇴 계정도 포함했습니다.</sub>
 
 [서비스 소개](#서비스-소개) · [서비스 화면](#서비스-화면) · [기술 스택](#기술-스택) · [시스템 아키텍처](#시스템-아키텍처) · [팀 구성](#팀-구성) · [개인 기여](#개인-기여) · [문제 해결](#문제-해결)
 
@@ -21,9 +24,11 @@
 | --- | --- | --- |
 | 광장을 걸으며 채팅하고 망원경으로 친구를 찾습니다. | 돌탁자에서 오목과 원카드를 즐기고, 꼬치왕에서는 둘이서 가게를 운영합니다. | 경기에서 번 엽전으로 의상을 사고 옷장에서 캐릭터를 꾸밉니다. |
 
-> **서비스 운영 성과**　정식 오픈 첫날 활성 이용자 **216명**　·　최대 동시 접속자 **약 80명**
+> **정식 오픈 첫날 활성 이용자 216명 · 최대 동시 접속자 약 80명**
+>
+> 공원 소리함으로 의견 45건을 받았습니다. 점프맵에서 움직이는 발판 위의 캐릭터가 떨린다는 제보를 받고, [발판과 캐릭터의 위치를 같은 서버 시각에 맞춰 계산](frontend/src/features/jumpmap/renewalMotion.ts)하도록 바꿨습니다.
 
-[**최상진의 담당 업무 보기 →**](#개인-기여)　공원·VR 조작 · 캐릭터 모델링 · 협동 게임 서버와 정산 · [첫 이동 응답 시간 146 ms → 55 ms](#문제-해결)
+[**최상진의 담당 업무 보기 →**](#개인-기여)　공원·VR 조작 · [붕어빵 미니게임](#붕어빵-미니게임) · 협동 게임 서버와 정산 · [첫 이동 응답 시간 146 ms → 55 ms](#문제-해결)
 
 ## 서비스 화면
 
@@ -34,6 +39,19 @@
 | [<img width="420" src="assets/readme/plaza.png" alt="공원 광장에서 두 캐릭터가 채팅으로 인사하는 모습" />](assets/readme/plaza.png) | [<img width="420" src="assets/readme/table.png" alt="돌탁자 양쪽에 앉아 오목을 준비하는 두 플레이어" />](assets/readme/table.png) |
 | **③ 관전 · 함께 다음 수 읽기** | **④ 점프맵 · 구름 발판 오르기** |
 | [<img width="420" src="assets/readme/spectate.png" alt="경기 중인 오목판과 관전자 채팅" />](assets/readme/spectate.png) | [<img width="420" src="assets/readme/jump.png" alt="구름 발판이 이어지는 점프맵" />](assets/readme/jump.png) |
+
+### 붕어빵 가게에서 주문 받기
+
+<table>
+<tr>
+<td width="53%" align="center"><a href="assets/readme/bungeoppang.png"><img src="assets/readme/bungeoppang.png" width="410" alt="2분 타이머와 여섯 개의 붕어빵 틀, 반죽과 네 가지 소가 놓인 조리대" /></a></td>
+<td valign="middle">
+<strong>붕어빵 틀은 여섯 개, 제한 시간은 2분입니다.</strong>
+<p>손님이 주문한 팥·슈크림·피자·초코 붕어빵을 굽습니다. 틀마다 반죽을 붓고 소를 넣은 뒤 알맞게 익었을 때 뒤집습니다.</p>
+완성된 빵을 모아 손님에게 건넵니다. 늦게 온 손님부터 계속 챙기면 먼저 온 손님이 불만을 표시하고 점수가 깎입니다.
+</td>
+</tr>
+</table>
 
 ### VR로 공원을 둘러보고 꼬치왕에 입장하기
 
@@ -77,7 +95,7 @@
 | --- | --- | --- |
 | 임건애 | 팀장 · Infra | 개발·운영 환경 구축, 채널 운영, 배포 검증과 복구 |
 | 박재욱 | PM | 미니게임 규칙과 보상 기획, 공원 길 안내, 게임 검증 |
-| **최상진** | **FE** | **공원 설계와 상호작용, VR 조작, 렌더링 최적화, 꼬치왕 모델링·협동 서버, 게임별 정산 연동** |
+| **최상진** | **FE** | **공원 설계와 상호작용, VR 조작, 렌더링 최적화, 붕어빵 미니게임, 꼬치왕 모델링·협동 서버, 게임별 정산 연동** |
 | 장대산 | BE | 게임 엔진과 실시간 액션·정산 연결, 공원 이동 충돌 처리, 공지와 NPC 판단 로직 |
 | 장미지 | BE | 게임 엔진, 참가비와 지갑 정산, 랭킹과 추첨 |
 | 이경호 | Data | 행동 로그 수집과 분석, 공용 캐릭터 몸체, 옷장과 의상 |
@@ -94,6 +112,14 @@
 - **이동과 회전**　[왼쪽 스틱 입력](frontend/src/features/parkXR/movement.ts)을 시선 기준으로 변환해 PC와 같은 이동 요청을 보냅니다. 스냅 회전 모드에서는 스틱을 중앙으로 되돌려야 다음 회전이 가능하도록 했습니다. [점프와 착지](frontend/src/features/jumpmap/xrFeedback.ts)는 진동으로 구분했습니다.
 - **앉아서 하는 VR**　[처음 측정한 머리 높이](frontend/src/features/parkXR/comfort.ts#L53-L62)와 목표 눈높이의 차이만큼 시점을 보정했습니다. 예를 들어 앉은 상태의 헤드셋 높이가 1.0 m이면 0.65 m를 더하고, 이후 고개를 20 cm 숙이면 화면 속 눈높이도 1.65 m에서 1.45 m로 낮아집니다. [자세 보정 테스트](frontend/tests/unit/xrComfort.test.ts)
 - **소리함과 한순경 NPC**　[의견 작성 중](frontend/src/features/feedback/FeedbackPanel.tsx)에는 캐릭터 이동을 막고 한글 조합을 처리했습니다. 팀의 AI 판단 로직에서 게임에 대한 불평과 다른 이용자를 향한 공격을 구분하도록 [경고 기준과 테스트](backend/src/test/java/com/ssafy/ontop/ai/PoliceAdvisoryPolicyTests.java)를 보완했습니다.
+
+### 붕어빵 미니게임
+
+[6칸 조리대와 주문 화면](frontend/src/features/bungeoppang/BungeoppangHudV5.tsx)을 구현하고 재료 선택부터 굽기, 손님에게 전달하기, 결과 확인까지 [게임 상태와 서버 API](frontend/src/features/bungeoppang/store.ts)를 연결했습니다.
+
+- **대기 순서와 감점**　예를 들어 첫 번째 손님보다 네 번째 손님에게 먼저 붕어빵을 주면 5점을 차감합니다. 첫 번째 손님이 계속 기다리더라도 같은 주문으로 다시 감점하지 않습니다. [화면](frontend/src/features/bungeoppang/rulesV5.ts#L86-L93)과 [서버](backend/src/main/java/com/ssafy/ontop/minigame/service/BungeoppangV5Rules.java#L132-L143)에서 같은 기준으로 도착 순서를 계산하고, 이미 감점한 주문 ID를 기록했습니다. [중복 감점 테스트](frontend/tests/unit/bungeoppangV5.test.ts#L29-L44)
+- **종료 직전의 주문**　PC 시계가 서버와 다르면 화면에 시간이 남아도 주문 전달이 거절될 수 있었습니다. [서버 시각에 요청 왕복 시간의 절반을 더해](frontend/src/features/bungeoppang/serverTime.ts#L25-L29) 응답을 받은 시각을 추정하고, 카운트다운과 조리 기록에 같은 시간 기준을 적용했습니다.
+- **결과 화면 복구**　게임 종료 응답을 받지 못하면 [서버에 확정된 결과를 다시 조회](frontend/src/features/bungeoppang/serviceV5.ts#L171-L183)합니다. [이전 버전의 개발 서버 검증](frontend/docs/BUNGEOPPANG_V4_DEV_VERIFICATION.md)에서는 종료 직전 주문을 전달한 뒤 응답을 끊어도 결과 화면과 지갑 잔액이 일치했고, 같은 완료 요청을 동시에 **3건** 다시 보내도 **추가 지급은 0냥**이었습니다.
 
 ### 캐릭터 제작과 게임 서버
 
@@ -167,11 +193,11 @@ pnpm install --frozen-lockfile
 pnpm dev:park
 ```
 
-**공원 진입·VR 조작·테이블·꼬치왕 테스트**
+**공원 진입·VR 조작·테이블·붕어빵·꼬치왕 테스트**
 
 ```sh
 cd frontend
-pnpm exec vitest run entryProgramProbes parkEntryScheduling parkXRMovement xrComfort jumpmapXR skewerXREntry skewerCoopResult skewerCharacterLoading omokSpectatorEvents publicTableSeat --maxWorkers=3
+pnpm exec vitest run entryProgramProbes parkEntryScheduling parkXRMovement xrComfort jumpmapXR skewerXREntry skewerCoopResult skewerCharacterLoading omokSpectatorEvents publicTableSeat bungeoppang --maxWorkers=3
 ```
 
 **기권 정산과 꼬치왕 기록 복구 테스트**
