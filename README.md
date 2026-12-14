@@ -39,7 +39,7 @@
 
 | 헤드셋으로 바라본 공원 | 꼬치왕 역할 선택과 주방 입장 |
 | :---: | :---: |
-| [<img width="420" src="assets/park-vr.gif" alt="VR로 공원을 둘러보는 시점" />](assets/park-vr.gif) | [<img width="420" src="assets/kitchen-vr.gif" alt="협동 꼬치왕에서 역할을 선택하고 주방에 들어가는 장면" />](assets/kitchen-vr.gif) |
+| [<img width="330" src="assets/park-vr.gif" alt="VR로 공원을 둘러보는 시점" />](assets/park-vr.gif) | [<img width="330" src="assets/kitchen-vr.gif" alt="협동 꼬치왕에서 역할을 선택하고 주방에 들어가는 장면" />](assets/kitchen-vr.gif) |
 
 ### 한 가게, 두 사람의 시점
 
