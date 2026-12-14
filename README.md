@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.webp" width="250" alt="온탑 로고" />
+<img src="assets/logo.webp" width="210" alt="온탑 로고" />
 
 # 온탑 · OnTop
 
@@ -9,21 +9,19 @@
 🏆 **삼성 청년 SW · AI 아카데미(SSAFY) 15기 자율 프로젝트 우수상**<br>
 2026.10 – 2026.11　·　6인 팀 밀레니엄 베이비 (B105)
 
-**누적 가입자 461명**　·　정식 오픈 첫날 활성 이용자 **216명**　·　최대 동시 접속자 **약 80명**
+| 누적 가입자 | 정식 오픈 첫날 활성 이용자 | 최대 동시 접속자 |
+| :---: | :---: | :---: |
+| **461명** | **216명** | **약 80명** |
 
-[서비스 소개](#서비스-소개) · [서비스 화면](#서비스-화면) · [기술 스택](#기술-스택) · [시스템 아키텍처](#시스템-아키텍처) · [팀 구성](#팀-구성) · [개인 기여](#개인-기여) · [문제 해결](#문제-해결) · [실행과 검증](#실행과-검증)
+[서비스 소개](#서비스-소개) · [서비스 화면](#서비스-화면) · [개인 기여](#개인-기여) · [문제 해결](#문제-해결) · [기술 스택](#기술-스택) · [시스템 아키텍처](#시스템-아키텍처) · [팀 구성](#팀-구성) · [실행과 검증](#실행과-검증)
 
 </div>
 
-[**최상진의 담당 업무**](#개인-기여)　[게임 매크로 탐지](#게임-매크로-탐지) · [붕어빵 미니게임](#붕어빵-미니게임) · 공원·VR · [첫 이동 응답 146 ms → 55 ms](#문제-해결)
+**최상진 · 프런트엔드 및 서버 개발**　[매크로 탐지](#게임-매크로-탐지) · [조회 최적화](#인덱스와-집계-캐시) · [동시 정산](#미니게임-보상-정산) · [실시간 전송](#실시간-공원-상태-전송) · [공원과 VR](#공원과-vr-조작)
 
 ## 서비스 소개
 
-**공원에서 오목을 두는 친구를 발견하면 어떻게 할까요?** 온탑에서는 빈자리에 앉아 한 판 두거나, 옆에서 구경하며 바둑판에 다음 수를 짚어 줄 수 있습니다. 탑골공원에서 사람들이 한 판의 대국을 둘러싸고 어울리는 모습을 PC와 VR 브라우저에 옮겼습니다.
-
-| 공원에서 만나기 | 함께 게임하기 | 공원으로 돌아오기 |
-| --- | --- | --- |
-| 광장을 걸으며 채팅하고 망원경으로 친구를 찾습니다. | 돌탁자에서 오목과 원카드를 즐기고, 꼬치왕에서는 둘이서 가게를 운영합니다. | 경기에서 번 엽전으로 의상을 사고 옷장에서 캐릭터를 꾸밉니다. |
+친구가 오목을 두고 있다면 빈자리에 앉아 한 판 겨루거나, 옆에서 구경하며 다음 수를 짚어 줄 수 있습니다. 탑골공원에서 한 판의 대국을 둘러싸고 어울리는 모습을 PC와 VR 브라우저에 옮겼습니다.
 
 > **운영 중 접수한 의견 45건**　점프맵에서 움직이는 발판 위의 캐릭터가 떨린다는 제보를 받고, [발판과 캐릭터의 위치를 같은 서버 시각에 맞춰 계산](frontend/src/features/jumpmap/renewalMotion.ts)하도록 바꿨습니다.
 
@@ -38,19 +36,20 @@
 
 ## 서비스 화면
 
-### 광장에서 만나 테이블에 앉기까지
-
 | ① 광장 · 친구와 인사하기 | ② 돌탁자 · 오목 대국 준비 |
 | :---: | :---: |
 | [<img width="420" src="assets/readme/plaza.png" alt="공원 광장에서 두 캐릭터가 채팅으로 인사하는 모습" />](assets/readme/plaza.png) | [<img width="420" src="assets/readme/table.png" alt="돌탁자 양쪽에 앉아 오목을 준비하는 두 플레이어" />](assets/readme/table.png) |
 | **③ 관전 · 함께 다음 수 읽기** | **④ 점프맵 · 구름 발판 오르기** |
 | [<img width="420" src="assets/readme/spectate.png" alt="경기 중인 오목판과 관전자 채팅" />](assets/readme/spectate.png) | [<img width="420" src="assets/readme/jump.png" alt="구름 발판이 이어지는 점프맵" />](assets/readme/jump.png) |
 
-### VR로 공원을 둘러보고 꼬치왕에 입장하기
+<details>
+<summary><strong>VR로 공원을 둘러보고 꼬치왕에 입장하기</strong></summary>
 
 | 헤드셋으로 바라본 공원 | 꼬치왕 역할 선택과 주방 입장 |
 | :---: | :---: |
 | [<img width="330" src="assets/park-vr.gif" alt="VR로 공원을 둘러보는 시점" />](assets/park-vr.gif) | [<img width="330" src="assets/kitchen-vr.gif" alt="협동 꼬치왕에서 역할을 선택하고 주방에 들어가는 장면" />](assets/kitchen-vr.gif) |
+
+</details>
 
 <details>
 <summary><strong>붕어빵 조리대와 꼬치왕의 두 역할 보기</strong></summary>
@@ -76,48 +75,13 @@
 
 </details>
 
-## 기술 스택
-
-| 영역 | 주요 기술 | 사용한 곳 |
-| --- | --- | --- |
-| 웹 클라이언트 | <img src="assets/readme/react.png" height="22" alt="React" /> <img src="assets/readme/typescript.png" height="22" alt="TypeScript" /> | 공원 UI, 테이블 상호작용, 경기 상태 표시 |
-| 3D · VR | <img src="assets/readme/threejs.png" height="22" alt="Three.js" /> <img src="assets/readme/blender.png" height="22" alt="Blender" /> | React Three Fiber로 장면 구성, WebXR 입력 처리, GLB 모델 제작과 애니메이션 |
-| 게임 서버 | <img src="assets/readme/java.png" height="22" alt="Java 21" /> <img src="assets/readme/spring.png" height="22" alt="Spring Boot 3.5" /> | REST API, WebSocket 통신, 경기 진행과 승패 판정 |
-| 데이터 | <img src="assets/readme/mysql.png" height="22" alt="MySQL 8.4" /> | 경기 결과, 지갑과 엽전 거래 내역 저장 |
-| 배포 · 운영 | <img src="assets/readme/vercel.png" height="22" alt="Vercel" /> <img src="assets/readme/nginx.png" height="22" alt="Nginx" /> <img src="assets/readme/docker.png" height="22" alt="Docker" /> <img src="assets/readme/jenkins.png" height="22" alt="Jenkins" /> | 웹 배포, 요청 라우팅, 서버 빌드와 배포 자동화 |
-
-## 시스템 아키텍처
-
-[![Vercel과 S3·CloudFront에서 웹과 모델을 받은 PC·VR 브라우저가 Nginx를 통해 Spring Boot에 연결되고, 앱 서버는 WireGuard로 별도 MySQL 서버에 접근합니다.](assets/readme/architecture.png)](assets/readme/architecture.png)
-
-**한 판의 오목이 끝나기까지**
-
-1. **공원 입장** — 브라우저가 웹 앱과 3D 모델을 불러옵니다. 서버는 입장 시 정원을 다시 확인하고, 설정된 채널 수 한도 안에서 미리 [새 채널을 엽니다](docs/dynamic-channels.md).
-2. **참가와 관전** — 이동과 착석, 착수 결과를 WebSocket으로 공유합니다. 관전자는 돌을 놓는 대신 [위치 표시와 채팅](frontend/src/game/omok/spectatorEvents.ts)으로 다음 수를 제안합니다.
-3. **경기 종료** — 서버가 승패를 판정하고 경기 결과와 엽전 거래를 MySQL에 기록합니다. 팀은 [행동 로그](docs/behavior-log.md)를 따로 수집해 [이용 흐름을 분석](analytics/README.md)했습니다.
-
-[앱 서버 구성](infra/app/README.md) · [운영 DB 구성](infra/prod-db/README.md) · [빌드와 배포](infra/ci/README.md)
-
-## 팀 구성
-
-| 팀원 | 역할 | 주요 담당 업무 |
-| --- | --- | --- |
-| 임건애 | 팀장 · Infra | 개발·운영 환경 구축, 채널 운영, 배포 검증과 복구 |
-| 박재욱 | PM | 미니게임 규칙과 보상 기획, 타격 타이밍 분석, 공원 길 안내와 게임 검증 |
-| **최상진** | **FE · 서버 구현 병행** | **공원·VR 조작, 렌더링 최적화, 두더지 매크로 탐지, 붕어빵과 꼬치왕 구현** |
-| 장대산 | BE | 게임 엔진과 실시간 액션·정산 연결, 공원 이동 충돌 처리, 공지와 NPC 판단 로직 |
-| 장미지 | BE | 게임 엔진, 참가비와 지갑 정산, 랭킹과 추첨 |
-| 이경호 | Data | 행동 로그 수집과 분석, 공용 캐릭터 몸체, 옷장과 의상 |
-
 ## 개인 기여
 
-**최상진 · 프런트엔드 담당**　공원과 VR 조작을 구현하고, 서버에서는 팀의 공통 게임 엔진과 지갑에 개별 게임의 종료·정산 처리를 연결했습니다. 운영 중에는 두더지 게임의 매크로 의심 기록을 수집하고 검토하는 기능을 맡았습니다.
+공원·VR 조작과 [붕어빵](#붕어빵-미니게임)·[꼬치왕](#협동-게임과-보상-정산)을 구현하고, 팀의 공통 게임 엔진과 지갑에 개별 게임을 연결했습니다. 운영 중에는 **두더지 게임의 매크로 의심 기록을 수집하고 검토하는 기능**을 맡았습니다.
 
 ### 게임 매크로 탐지
 
-**빠른 플레이와 자동 입력을 어떻게 구분할까?** 붕어빵 최고점이 갑자기 오르자 팀은 [빵을 뒤집는 데 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)을 분석했습니다. 두더지 게임에서는 판마다 표적 출현 순서를 재현했고, 검토한 세 판 모두 가능한 최고점과 일치했습니다.
-
-저는 **일반·스피드 두더지**에서 운영자가 점수와 함께 타격 시점과 반복 패턴을 확인할 수 있도록 했습니다.
+**최고점만으로 매크로를 판단할 수 있을까요?** 팀이 두더지 출현 순서를 재현하자 검토한 세 판 모두 이론상 최고점과 일치했습니다. 운영자가 숙련된 플레이와 자동 입력을 구분할 수 있도록 **일반·스피드 두더지에서 타격 시점과 반복 패턴**을 기록했습니다.
 
 | 단계 | 직접 구현한 내용 |
 | --- | --- |
@@ -125,20 +89,54 @@
 | [판별 기준 보완](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignals.java) | 화면에 보이지 않는 표적을 친 기록을 남겼습니다. 팀의 분석 규칙에 여러 구간에서 반복되는 짧은 반응과 스피드 모드에서 빠르고 정확한 타격이 이어지는 패턴을 추가했습니다. |
 | [관리자 화면](frontend/src/features/admin/MoleReviewPanel.tsx) | 최근 30일간의 신호를 회원별로 모았습니다. 운영자가 닉네임으로 검색해 [해당 판의 타격 기록](frontend/src/features/admin/AdminMacroAnalysisPage.tsx)을 시간순으로 확인할 수 있습니다. |
 
-탐지 신호만으로 이용자를 자동 제재하지 않습니다. [두더지 일별 통계](analytics/scripts/mole_review.py)에서는 운영자가 확정한 함정 표적 기록의 게임·판·회원이 서버 로그 및 정산 기록과 모두 일치할 때만 해당 회원을 집계에서 제외했습니다.
+**탐지와 통계 반영을 분리했습니다.** 의심 신호만으로 자동 제재하지 않습니다. 운영자가 확정한 함정 표적 기록을 서버 로그 및 정산 내역과 대조해 **게임 종류·판 ID·회원 ID**가 모두 일치할 때만 해당 회원을 [두더지 내부 일별 통계](analytics/scripts/mole_review.py)에서 제외했습니다.
 
 <details>
 <summary><strong>매크로 분석 관리자 화면과 검증 범위 보기</strong></summary>
 
 [![테스트 회원의 최근 의심 판, 함정 표적 기록과 타이밍 근거를 보여 주는 두더지 관리자 화면](assets/readme/mole-review.jpg)](assets/readme/mole-review.jpg)
 
-테스트 데이터로 회원 검색부터 의심 판 상세 조회까지 확인했습니다. 운영 환경에서 숙련자의 플레이를 얼마나 자주 잘못 표시하는지는 추가 검증 과제입니다.
+팀은 붕어빵 최고점이 급상승했을 때 [빵을 뒤집기까지 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)도 분석했습니다.
+
+두더지 관리자 화면은 테스트 데이터로 회원 검색부터 의심 판 상세 조회까지 확인했습니다. 운영 환경에서 숙련자의 플레이를 얼마나 자주 잘못 표시하는지는 추가 검증 과제입니다.
 
 [운영 검토 기준](docs/mole-audit.md) · [관리자 화면 테스트](frontend/tests/e2e/admin-mole-audit.spec.ts) · [판별 규칙 테스트](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignalsTests.java) · [집계 제외 테스트](analytics/scripts/test_mole_review.py)
 
 </details>
 
+### 인덱스와 집계 캐시
+
+**랭킹은 잠시 재사용해도 되지만, 방금 받은 보상은 다음 정산에 바로 반영해야 합니다.** 데이터가 바뀌는 시점과 조회 목적에 따라 처리 방식을 나눴습니다.
+
+| 조회 대상 | 구현한 방식 | 기준을 정한 이유 |
+| --- | --- | --- |
+| [일일 보상 원장](backend/src/main/resources/db/migration/V134__add_wallet_transactions_daily_budget_index.sql) | MySQL에 `(wallet_id, created_at)` 복합 인덱스를 추가했습니다. | [지급액을 합산](backend/src/main/java/com/ssafy/ontop/minigame/service/MinigameRewardBudget.java#L15-L27)할 때 지갑을 먼저 특정하고 한국 시간 기준 하루 범위로 거래를 조회합니다. |
+| [점프맵 랭킹](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshot.java) | 상위 50명과 회원별 순위를 최대 **2분**간 공유합니다. | 개인 최고 기록이 바뀌면 [저장 직후 캐시를 비워](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JdbcJumpmapStore.java#L309-L313) 다음 조회에 새 순위를 반영합니다. |
+| [두더지 의심 회원](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java#L77-L98) | 서버 인스턴스별로 같은 게임의 함정 표적 집계를 **30초**간 재사용합니다. | 운영자들이 동시에 조회해도 최근 30일치 로그를 한 번만 집계합니다. |
+
+[랭킹 테스트](backend/src/test/java/com/ssafy/ontop/world/jumpmap/JumpmapRankingSnapshotTests.java#L119-L148)에서는 최초 조회와 캐시 만료 직후에 각각 **32개 요청**을 동시에 보내고, 집계가 매번 **한 번씩만** 실행되는지 확인합니다. [탐지 집계 테스트](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleAuditServiceTests.java)에서는 DB 조회가 실패하면 다음 요청에서 다시 조회하는지 검사합니다.
+
+### 미니게임 보상 정산
+
+**오늘 받을 수 있는 보상이 5냥 남았는데 두 판이 동시에 끝나면 어떻게 될까요?** 틀린 그림 찾기에서 다른 미니게임의 지급액까지 합쳐 하루 **1,000냥**을 넘지 않도록 팀의 공통 보상 정책을 적용했습니다.
+
+| MySQL 통합 테스트 조건 | 기대 결과 |
+| --- | --- |
+| 두더지로 995냥을 받은 뒤 틀린 그림 찾기 두 판에서 72냥과 108냥을 동시에 요청 | 두 판 합계 **5냥**만 지급하고, 지갑 잔액은 **1,000냥**, 추가 원장 기록은 **1건** |
+| 같은 두 판의 정산을 다시 요청 | 각 판의 지급액은 그대로 유지되고 추가 지급은 **0냥** |
+
+[정산 트랜잭션](backend/src/main/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceRewards.java#L36-L58)에서 회원의 지갑을 먼저 잠그고, 판 ID로 만든 키를 사용해 기존 지급 내역을 확인했습니다. 새로 지급할 때는 남은 한도 안에서 지갑 잔액과 원장을 함께 갱신합니다.
+
+[동시 요청·재시도 테스트](backend/src/test/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceMySqlTests.java#L45-L68) · [게임별 합산 대상과 한국 날짜 경계 테스트](backend/src/test/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceMySqlTests.java#L70-L118)
+
+### 실시간 공원 상태 전송
+
+- **공통 상태 전송**　[WebSocket 방송](backend/src/main/java/com/ssafy/ontop/table/service/TableHub.java#L3057-L3086)에 쓸 공통 상태를 JSON으로 한 번만 변환해 같은 채널에 전달했습니다. 이동을 요청한 본인에게는 요청 ID를 담은 응답을 따로 보냅니다. [30명 접속을 가정한 테스트](backend/src/test/java/com/ssafy/ontop/table/WorldBroadcastTests.java#L57-L105)에서 같은 채널의 같은 방송에만 JSON을 재사용하는지 검증했습니다.
+- **전송 지연 시 경로 보존**　마지막 위치만 보내면 서버가 중간 착지나 방향 전환을 확인할 수 없습니다. [아직 보내지 않은 경로가 64개 지점에 이르거나 물리 계산 시간이 100ms 쌓이면](frontend/src/network/localMovementPrediction.ts#L433-L445) 이동 예측을 잠시 멈춥니다. 전송을 재개하면 보존한 경로부터 보냅니다. [경로 보존 테스트](frontend/tests/unit/fenceMovementPaths.test.ts)
+
 ### 공원과 VR 조작
+
+[첫 이동 응답을 146 ms에서 55 ms로 줄인 과정과 초기 로딩 시간의 변화](#문제-해결)
 
 - **참가와 관전**　정문과 시설의 배치를 조정하고 공원 지형과 서버의 이동 경계를 맞췄습니다. [테이블 상태에 따라](frontend/src/features/tableLobby/tableInteraction.ts) 참가와 관전을 구분하고, 캐릭터가 의자에 앉은 뒤 게임 선택 화면을 열도록 순서를 정했습니다.
 - **이동과 회전**　[왼쪽 스틱 입력](frontend/src/features/parkXR/movement.ts)을 시선 기준으로 변환해 PC와 같은 이동 요청을 보냅니다. 스냅 회전 모드에서는 스틱을 중앙으로 되돌려야 다음 회전이 가능하도록 했습니다. [점프와 착지](frontend/src/features/jumpmap/xrFeedback.ts)는 진동으로 구분했습니다.
@@ -156,14 +154,43 @@
 
 꼬치왕에서 요리사와 서빙 담당이 같은 주문을 보도록 [서버에서 주문 접수·조리·전달 상태](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/domain/SkewerCoopMatch.java)를 관리했습니다. 경기 종료 후 두 사람의 보상을 한 번씩만 지급하도록 [정산과 재시도](#문제-해결)를 구현했습니다.
 
+### 게임과 공원 시설별 기여
+
 <details>
-<summary><strong>추가 기여 · 캐릭터 모델링, 보드게임 판정, 소리함과 NPC</strong></summary>
+<summary><strong>보드게임과 미니게임</strong> · 수패마루, 주사위 한 판, 돌탑 생존전, 틀린 그림 찾기 등</summary>
+
+| 게임 | 맡은 작업 |
+| --- | --- |
+| [틀린 그림 찾기](backend/src/main/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceDuelService.java) | 초대 코드로 두 사람이 대결하는 방을 만들고 [화면](frontend/src/features/spotDifference/SpotDifferencePanel.tsx)과 서버를 연결했습니다. |
+| [수패마루](backend/src/main/java/com/ssafy/ontop/game/rummikub/service/RummikubEngine.java) | 숫자 타일 규칙을 공통 게임 엔진에 연결하고 [타일 조합 편집과 되돌리기](docs/rummikub/README.md)를 구현했습니다. |
+| [주사위 한 판](backend/src/main/java/com/ssafy/ontop/game/farkle/service/FarkleEngine.java) | 2~4인이 돌아가며 진행하는 턴과 기권 처리를 보상 정산에 연결했습니다. |
+| [돌탑 생존전](backend/src/main/java/com/ssafy/ontop/game/stonerumble/service/StoneRumbleEngine.java) | 다층 발판을 구성하고 발사와 명중 표시를 서버의 판정 시각에 맞췄습니다. |
+| [점프맵](backend/src/main/java/com/ssafy/ontop/world/jumpmap/JumpRun.java) | 개편한 10단계 코스의 통과 판정을 서버에 연결하고 [정산이 다음 날로 넘어갈 때 적용할 지급일](backend/src/test/java/com/ssafy/ontop/world/jumpmap/JumpmapMySqlTests.java#L466-L499)을 테스트했습니다. |
+| [오목](frontend/src/game/omok/spectatorEvents.ts) | 관전자가 채팅하고 바둑판에 다음 수를 표시할 수 있도록 서버 이벤트를 화면에 연결했습니다. |
+| [길목 한 수](backend/src/main/java/com/ssafy/ontop/game/quoridor/domain/QuoridorMatch.java) · [흑백수사](backend/src/main/java/com/ssafy/ontop/game/davinci/service/DavinciEngine.java) | 2인·4인 길목 한 수 규칙과 흑백수사의 숫자 추리 로직을 구현하고 기권 시 정산 오류를 수정했습니다. |
+
+</details>
+
+<details>
+<summary><strong>공원 시설과 겨울 이벤트</strong> · 열기구, 운동 시설, 캐릭터 상호작용, 트리 편지</summary>
+
+| 기능 | 맡은 작업 |
+| --- | --- |
+| [열기구](backend/src/main/java/com/ssafy/ontop/world/balloon/BalloonFlights.java) | 최대 4인이 탑승할 수 있도록 결제 전 좌석을 예약하고 조종 역할을 동기화했습니다. [같은 결제 요청이 다시 오면 탑승료를 중복 차감하지 않습니다.](backend/src/test/java/com/ssafy/ontop/world/balloon/BalloonFareServiceTests.java#L54-L80) |
+| [운동 시설](backend/src/main/java/com/ssafy/ontop/world/fitness/FitnessRewardController.java) | 운동 시간에 따른 보상 처리와 본인의 당일 운동 수입을 조회하는 API를 구현했습니다. |
+| [캐릭터 상호작용](frontend/docs/AVATAR_CARRY_THROW.md) | 다른 캐릭터를 들거나 던질 때의 움직임과 행동 제한을 [서버에서 처리](backend/src/test/java/com/ssafy/ontop/world/movement/WorldCarryPhysicsTests.java)했습니다. |
+| [겨울 트리 편지](backend/src/main/java/com/ssafy/ontop/world/winter/community/JdbcWinterCommunityStore.java#L130-L139) | 편지 수를 SQL 한 문장으로 증가시키고 최초 점등 시각을 보존했습니다. [동시 등록·중복 요청 테스트](backend/src/test/java/com/ssafy/ontop/world/winter/community/WinterCommunityMySqlTests.java#L47-L94)에서 50번째 편지로 불이 켜지는 조건을 확인합니다. |
+| [눈싸움](backend/src/main/java/com/ssafy/ontop/world/winter/SnowballService.java) · [루돌프 썰매](backend/src/main/java/com/ssafy/ontop/world/winter/SleighRoute.java) | 눈을 뭉쳐 던지고 맞으면 얼어붙는 상호작용과 공원을 자동으로 도는 썰매를 구현했습니다. |
+
+</details>
+
+<details>
+<summary><strong>캐릭터 모델링 · 소리함과 NPC</strong></summary>
 
 | 담당 영역 | 구현 내용 | 관련 코드 |
 | --- | --- | --- |
 | 꼬치왕 손님 | Blender로 **손님 8종**을 제작했습니다. 각 모델을 머리·몸통과 좌우 팔·손·다리·신발 등 10개 부위로 나누고 입장·착석·퇴장 동작에 맞췄습니다. | [제작 스크립트](frontend/scripts/skewer/build-guests.py) · [관절 연결](frontend/src/features/skewer/serviceHall/rendering/BlenderGuests.ts) |
 | 요리사와 서빙 캐릭터 | Tripo로 제작한 GLB 모델을 적용하고, 서빙 담당이 걷고 음식을 운반하고 테이블을 닦을 때 팔과 다리의 움직임을 달리했습니다. | [서빙 동작](frontend/src/features/skewer/serviceHall/rendering/SculptedServer.ts) |
-| 보드게임 판정 | 길목 한 수의 2인·4인 규칙과 흑백수사의 숫자 추리 로직을 구현하고, 기권으로 끝난 경기의 정산 오류를 수정했습니다. | [코리도](backend/src/main/java/com/ssafy/ontop/game/quoridor/domain/QuoridorMatch.java) · [흑백수사](backend/src/main/java/com/ssafy/ontop/game/davinci/service/DavinciEngine.java) |
 
 - **소리함과 한순경 NPC**　[의견 작성 중](frontend/src/features/feedback/FeedbackPanel.tsx)에는 캐릭터 이동을 막고 한글 조합을 처리했습니다. 팀의 AI 판단 로직에서 게임에 대한 불평과 다른 이용자를 향한 공격을 구분하도록 [경고 기준과 테스트](backend/src/test/java/com/ssafy/ontop/ai/PoliceAdvisoryPolicyTests.java)를 보완했습니다.
 
@@ -218,6 +245,39 @@
 
 </details>
 
+## 기술 스택
+
+| 영역 | 주요 기술 | 사용한 곳 |
+| --- | --- | --- |
+| 웹 클라이언트 | <img src="assets/readme/react.png" height="22" alt="React" /> <img src="assets/readme/typescript.png" height="22" alt="TypeScript" /> | 공원 UI, 테이블 상호작용, 경기 상태 표시 |
+| 3D · VR | <img src="assets/readme/threejs.png" height="22" alt="Three.js" /> <img src="assets/readme/blender.png" height="22" alt="Blender" /> | React Three Fiber로 장면 구성, WebXR 입력 처리, GLB 모델 제작과 애니메이션 |
+| 게임 서버 | <img src="assets/readme/java.png" height="22" alt="Java 21" /> <img src="assets/readme/spring.png" height="22" alt="Spring Boot 3.5" /> | REST API, WebSocket 통신, 경기 진행과 승패 판정 |
+| 데이터 | <img src="assets/readme/mysql.png" height="22" alt="MySQL 8.4" /> | 경기 결과, 지갑과 엽전 거래 내역 저장 |
+| 배포 · 운영 | <img src="assets/readme/vercel.png" height="22" alt="Vercel" /> <img src="assets/readme/nginx.png" height="22" alt="Nginx" /> <img src="assets/readme/docker.png" height="22" alt="Docker" /> <img src="assets/readme/jenkins.png" height="22" alt="Jenkins" /> | 웹 배포, 요청 라우팅, 서버 빌드와 배포 자동화 |
+
+## 시스템 아키텍처
+
+[![Vercel과 S3·CloudFront에서 웹과 모델을 받은 PC·VR 브라우저가 Nginx를 통해 Spring Boot에 연결되고, 앱 서버는 WireGuard로 별도 MySQL 서버에 접근합니다.](assets/readme/architecture.png)](assets/readme/architecture.png)
+
+**한 판의 오목이 끝나기까지**
+
+1. **공원 입장** — 브라우저가 웹 앱과 3D 모델을 불러옵니다. 서버는 입장 시 정원을 다시 확인하고, 설정된 채널 수 한도 안에서 미리 [새 채널을 엽니다](docs/dynamic-channels.md).
+2. **참가와 관전** — 이동과 착석, 착수 결과를 WebSocket으로 공유합니다. 관전자는 돌을 놓는 대신 [위치 표시와 채팅](frontend/src/game/omok/spectatorEvents.ts)으로 다음 수를 제안합니다.
+3. **경기 종료** — 서버가 승패를 판정하고 경기 결과와 엽전 거래를 MySQL에 기록합니다. 팀은 [행동 로그](docs/behavior-log.md)를 따로 수집해 [이용 흐름을 분석](analytics/README.md)했습니다.
+
+[앱 서버 구성](infra/app/README.md) · [운영 DB 구성](infra/prod-db/README.md) · [빌드와 배포](infra/ci/README.md)
+
+## 팀 구성
+
+| 팀원 | 역할 | 주요 담당 업무 |
+| --- | --- | --- |
+| 임건애 | 팀장 · Infra | 개발·운영 환경 구축, 채널 운영, 배포 검증과 복구 |
+| 박재욱 | PM | 미니게임 규칙과 보상 기획, 타격 타이밍 분석, 공원 길 안내와 게임 검증 |
+| **최상진** | **FE · 서버 구현 병행** | **공원·VR, 렌더링 최적화, 두더지 매크로 탐지, 랭킹·보상 집계, 미니게임·협동 게임** |
+| 장대산 | BE | 게임 엔진과 실시간 액션·정산 연결, 공원 이동 충돌 처리, 공지와 NPC 판단 로직 |
+| 장미지 | BE | 게임 엔진, 참가비와 지갑 정산, 랭킹과 추첨 |
+| 이경호 | Data | 행동 로그 수집과 분석, 공용 캐릭터 몸체, 옷장과 의상 |
+
 ## 실행과 검증
 
 [포팅 매뉴얼](exec/포팅_매뉴얼.md) · [시연 시나리오](exec/시연_시나리오.md) · [프런트엔드 환경](frontend/package.json)
@@ -235,11 +295,11 @@ pnpm install --frozen-lockfile
 pnpm dev:park
 ```
 
-**공원 진입·VR 조작·테이블·붕어빵·꼬치왕·두더지 테스트**
+**공원 이동·VR·게임 조작·시설 테스트**
 
 ```sh
 cd frontend
-pnpm exec vitest run entryProgramProbes parkEntryScheduling parkXRMovement xrComfort jumpmapXR skewerXREntry skewerCoopResult skewerCharacterLoading omokSpectatorEvents publicTableSeat bungeoppang mole --maxWorkers=3
+pnpm exec vitest run entryProgramProbes parkEntryScheduling parkXRMovement xrComfort jumpmap skewerXREntry skewerCoopResult skewerCharacterLoading omokSpectatorEvents publicTableSeat bungeoppang mole fenceMovementPaths balloon winter --maxWorkers=3
 ```
 
 **두더지 운영자 검토 결과와 집계 제외 조건 테스트**
@@ -249,11 +309,21 @@ cd analytics/scripts
 python -m unittest test_mole_review
 ```
 
-**기권 정산·꼬치왕 기록 복구·두더지 타이밍 테스트**
+**랭킹 캐시·탐지 집계·WebSocket 방송·정산 복구 테스트**
 
 ```sh
 cd backend
+./gradlew test --tests "*JumpmapRankingSnapshotTests" --tests "*MoleAuditServiceTests" --tests "*WorldBroadcastTests"
 ./gradlew test --tests "*DavinciForfeitSettlementTests" --tests "*SkewerCoopResultJournalTests" --tests "*MoleTimingSignalsTests"
+```
+
+**틀린 그림 찾기 동시 정산 테스트**
+
+[테스트 전용 MySQL 설정](backend/src/test/java/com/ssafy/ontop/game/spotdifference/SpotDifferenceMySqlTests.java#L24-L43)에 맞춰 로컬 MySQL 8.4에 별도 DB를 준비합니다. 환경 변수 `TEST_SPOT_DIFFERENCE_DB_URL`, `TEST_SPOT_DIFFERENCE_DB_USERNAME`, `TEST_SPOT_DIFFERENCE_DB_PASSWORD`를 설정한 뒤 실행합니다.
+
+```sh
+cd backend
+./gradlew mysqlTest --tests "*SpotDifferenceMySqlTests"
 ```
 
 </details>
