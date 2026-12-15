@@ -9,9 +9,11 @@
 🏆 **삼성 청년 SW · AI 아카데미(SSAFY) 15기 자율 프로젝트 우수상**<br>
 2026.10 – 2026.11　·　6인 팀 밀레니엄 베이비 (B105)
 
-| 누적 가입자 | 정식 오픈 첫날 활성 이용자 | 최대 동시 접속자 |
-| :---: | :---: | :---: |
-| **461명** | **216명** | **약 80명** <sub>(최종 발표 기준)</sub> |
+| 누적 가입자 | 오픈 첫날 활성 이용자 | 평일 평균 DAU | 최대 동시 접속자 |
+| :---: | :---: | :---: | :---: |
+| **461명** | **216명** | **102명** | **68명** |
+
+<sub>2026.11.20 오전 기준 · <a href="https://github.com/rudgh8182-oss/Ontop/blob/df2eca9070f29bea69531620065e0cc9c73994ef/README.md#L41-L43">팀원이 공개한 운영 DB 집계</a> · 사전 테스트 가입자와 팀 테스트 계정 포함</sub>
 
 [**최상진의 역할**](#개인-기여)　프론트엔드 · 백엔드 · 데이터 처리
 
@@ -21,7 +23,9 @@
 
 ## 서비스 소개
 
-친구가 공원에서 오목을 두고 있다면 빈자리에 앉아 한 판 겨루거나, 옆에서 구경하며 바둑판에 다음 수를 짚어 줄 수 있습니다. 다시 광장으로 돌아오면 친구와 함께 꼬치 가게를 운영하거나 혼자 미니게임을 즐기고, 모은 엽전으로 캐릭터를 꾸밉니다.
+친구가 공원에서 오목을 두고 있다면 빈자리에 앉아 한 판 겨루거나, 옆에서 구경하며 바둑판에 다음 수를 짚어 줄 수 있습니다. 광장에서는 친구와 함께 꼬치 가게를 운영하거나 혼자 미니게임을 즐길 수 있습니다.
+
+**공원 입장 → 게임 참여 → 엽전 획득 → 캐릭터 꾸미기**
 
 ### 서비스 화면
 
@@ -32,16 +36,13 @@
 | [<img width="420" src="assets/readme/spectate.png" alt="경기 중인 오목판과 관전자 채팅" />](assets/readme/spectate.png) | [<img width="420" src="assets/readme/jump.png" alt="구름 발판이 이어지는 점프맵" />](assets/readme/jump.png) |
 
 <details>
-<summary><strong>VR로 공원을 둘러보고 꼬치왕에 입장하기</strong></summary>
+<summary><strong>VR 공원과 미니게임 화면 보기 · 붕어빵, 꼬치왕</strong></summary>
 
 | 헤드셋으로 바라본 공원 | 꼬치왕 역할 선택과 주방 입장 |
 | :---: | :---: |
 | [<img width="330" src="assets/park-vr.gif" alt="VR로 공원을 둘러보는 시점" />](assets/park-vr.gif) | [<img width="330" src="assets/kitchen-vr.gif" alt="협동 꼬치왕에서 역할을 선택하고 주방에 들어가는 장면" />](assets/kitchen-vr.gif) |
 
-</details>
-
-<details>
-<summary><strong>붕어빵 조리대와 꼬치왕의 두 역할 보기</strong></summary>
+**붕어빵 조리대와 꼬치왕의 두 역할**
 
 <table>
 <tr>
@@ -69,49 +70,53 @@
 <details>
 <summary><strong>운영 지표의 집계 기간과 채널 설정</strong></summary>
 
-- **가입과 활동**　461명은 프로젝트 누적 가입자입니다. 첫날 활성 이용자는 정식 오픈 당일에 활동한 이용자 수입니다.
-- **공원 입장과 게임 참여**　1차 배포일은 11월 3일입니다. 입장·참여 통계는 10월 29일부터 11월 18일 13:39(한국 시간)까지의 기록을 집계했습니다. 이 기간에 공원에 입장한 고유 계정은 **428개**, 테이블 게임이나 미니게임에 참여한 고유 계정은 **315개**였습니다.
-- **채널 운영**　최종 발표 당시 채널 정원은 30명이었고, 열린 채널마다 28명 이상이 접속하면 예비 채널을 열었습니다. 최대 동시 접속자 약 80명은 팀이 발표한 서비스 전체 수치입니다. [저장소의 설정 예시](infra/app/prod.app.env.example#L63-L68)는 채널당 20명, 예비 채널 생성 기준 18명, 최대 2개입니다. 이 값은 환경 변수로 조정합니다.
+- **가입과 활동**　11월 3일 정식 오픈 당일 신규 가입자는 202명, 활동한 이용자는 216명이었습니다. 평일에는 하루 평균 102명이 활동했습니다.
+- **공원 입장과 게임 참여**　입장·참여 통계는 10월 29일부터 11월 18일 13:39(한국 시간)까지의 기록을 집계했습니다. 이 기간에 공원에 입장한 고유 계정은 **428개**, 테이블 게임이나 미니게임에 참여한 고유 계정은 **315개**였습니다.
+- **채널 운영**　최종 발표 당시 채널 정원은 30명이었고, 열린 채널마다 28명 이상이 접속하면 예비 채널을 열었습니다. [저장소의 설정 예시](infra/app/prod.app.env.example#L63-L68)는 채널당 20명, 예비 채널 생성 기준 18명, 최대 2개입니다. 이 값은 환경 변수로 조정합니다.
 
 </details>
 
 ## 개인 기여
 
-저는 **공원과 VR에서 이동하고 게임에 참여하는 기능**을 만들었습니다. 붕어빵과 꼬치왕을 구현하고, 개별 게임의 종료와 보상 처리를 팀의 공통 엔진과 지갑에 연결했습니다. 서비스 공개 후에는 높은 점수가 어떻게 나왔는지 운영자가 확인할 수 있도록 두더지 게임의 타격 기록을 수집했습니다.
+저는 공원에서 게임에 참여하고 보상을 받는 과정을 구현했습니다. 서비스 공개 후에는 두더지 게임에서 높은 점수가 어떻게 나왔는지 운영자가 확인할 수 있도록 타격 기록을 수집했습니다.
 
-[매크로 탐지](#게임-매크로-탐지) · [보상 정산](#미니게임-보상-정산) · [공원 이동과 렌더링](#실시간-공원-상태-전송) · [붕어빵 미니게임](#붕어빵-미니게임)
+| 담당 영역 | 직접 구현한 기능 |
+| --- | --- |
+| [두더지 매크로 탐지](#두더지-매크로-탐지와-일별-통계-검증) | 타격 기록 수집, 의심 패턴 탐지, 운영자 검토 화면과 통계 검증 |
+| [미니게임 보상 정산](#미니게임-보상-정산) | 일일 지급 한도 확인, 꼬치왕 협동 보상 지급과 재시도 처리 |
+| [공원 이동과 렌더링](#공원-이동-동기화와-첫-화면-렌더링) | 공원·VR 조작, 이동 상태 전송, 첫 입력 지연 개선 |
+| [붕어빵 미니게임](#붕어빵-미니게임) | 주문부터 조리, 점수 계산과 결과 화면 복구까지 구현 |
 
 ## 문제 해결
 
-### 게임 매크로 탐지
+<a name="게임-매크로-탐지"></a>
 
-**세 판 모두 최고점이라면 매크로일까요?** 팀이 두더지 출현 순서를 재현해 보니 검토한 세 판 모두 이론상 최고점과 일치했습니다. 점수만으로는 숙련된 플레이와 자동 입력을 구분하기 어려웠습니다.
+### 두더지 매크로 탐지와 일별 통계 검증
 
-저는 일반·스피드 두더지에서 **표적이 나타난 뒤 얼마나 빨리, 얼마나 정확하게 쳤는지**를 운영자가 확인할 수 있게 했습니다.
+**세 판 모두 최고점이라면 매크로일까요?** 팀이 두더지 출현 순서를 재현해 보니 검토한 세 판 모두 이론상 최고점과 일치했습니다. 점수만으로는 숙련된 플레이와 자동 입력을 구분하기 어려웠습니다. 그래서 표적이 나타난 뒤 **얼마나 빨리, 얼마나 정확하게 쳤는지**를 기록했습니다.
+
+[![두더지 타격 로그 수집 → 반응 시간과 명중률로 의심 패턴 탐지 → 운영자 검토 → 확정 기록을 대조해 일별 통계에 반영](assets/readme/mole-audit.png)](assets/readme/mole-audit.png)
 
 | 단계 | 구현한 기능 |
 | --- | --- |
-| [기록 수집](frontend/src/features/arcade/moleObservations.ts) | 타격을 묶어 전송하고 [서버에서 판과 회원을 대조](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java)했습니다. 로그 전송이 실패해도 게임과 정산은 계속됩니다. |
-| [패턴 탐지](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignals.java) | 화면에 보이지 않는 함정 표적을 친 기록을 남겼습니다. 여러 구간에서 짧은 반응 시간이 반복되거나 스피드 모드에서 빠르고 정확한 타격이 이어지는 패턴을 팀의 탐지 규칙에 추가했습니다. |
+| [기록 수집](frontend/src/features/arcade/moleObservations.ts) | 일반·스피드 두더지의 타격 기록을 묶어 전송하고 [서버에서 판과 회원을 대조](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java)했습니다. |
+| [패턴 탐지](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignals.java) | 보이지 않는 함정 표적을 친 기록을 남겼습니다. 짧은 반응 시간이 여러 구간에서 반복되거나 스피드 모드에서 빠르고 정확한 타격이 이어지면 검토 대상으로 표시했습니다. |
 | [운영자 검토](frontend/src/features/admin/MoleReviewPanel.tsx) | 최근 30일간의 의심 신호를 회원별로 모으고 [해당 판의 타격 내역](frontend/src/features/admin/AdminMacroAnalysisPage.tsx)을 시간순으로 보여 줬습니다. |
 
-의심 신호만으로 이용자를 제재하지 않습니다. 운영자가 확정한 함정 표적 기록의 **게임 종류·판 ID·회원 ID**가 서버 로그 및 정산 내역과 모두 일치할 때만 해당 회원을 [두더지 내부 일별 통계](analytics/scripts/mole_review.py)에서 제외했습니다.
+**통계 제외 기준**　의심 신호만으로 이용자를 제재하지 않습니다. 운영자가 확정한 함정 표적 기록의 **게임 종류·판 ID·회원 ID**가 서버 로그 및 정산 내역과 모두 일치할 때만 해당 회원을 [두더지 내부 일별 통계](analytics/scripts/mole_review.py)에서 제외했습니다.
 
 <details>
 <summary><strong>매크로 분석 화면과 판별 기준을 점검한 방법</strong></summary>
 
 [![테스트 회원의 최근 의심 판, 함정 표적 기록과 타이밍 근거를 보여 주는 두더지 관리자 화면](assets/readme/mole-review.jpg)](assets/readme/mole-review.jpg)
 
-위 화면은 테스트 회원으로 검색과 상세 조회를 확인한 예시입니다. 실제 운영 기록으로는 [스피드 모드의 지속 고속 적중 기준](docs/mole-audit.md#L47-L50)을 의심 기록 1판과 비교 기록 6판으로 예비 점검했습니다. 다음 날 키보드로 진행한 16판에서는 새 신호가 없었습니다. 입력 주체가 확인되지 않아 이 결과로 오탐률을 계산할 수는 없습니다.
+**운영 기록으로 예비 검증**　위 화면은 테스트 계정 예시입니다. 실제 운영 중 [스피드 모드의 지속 고속 적중 기준](docs/mole-audit.md#L47-L50)을 의심 기록 1판과 비교 기록 6판으로 점검했습니다. 다음 날 키보드로 진행한 16판에서는 새 신호가 없었습니다. 입력 주체를 확인하지 못해 오탐률은 산출하지 않았습니다.
 
-팀은 붕어빵 최고점이 급상승했을 때 [빵을 뒤집기까지 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)도 분석했습니다.
+별도로 이경호 팀원은 붕어빵 최고점이 급상승했을 때 [빵을 뒤집기까지 걸린 시간](analytics/queries/39_bungeoppang_reaction.sql)도 분석했습니다.
 
 [운영 검토 기준](docs/mole-audit.md) · [관리자 화면 테스트](frontend/tests/e2e/admin-mole-audit.spec.ts) · [판별 규칙 테스트](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleTimingSignalsTests.java) · [집계 제외 테스트](analytics/scripts/test_mole_review.py)
 
-</details>
-
-<details>
-<summary><strong>운영자 조회가 겹칠 때 30일치 기록을 한 번만 집계하는 방법</strong></summary>
+**운영자 조회가 겹칠 때의 집계 처리**
 
 [서버](backend/src/main/java/com/ssafy/ontop/minigame/telemetry/MoleAuditService.java#L77-L98)는 같은 게임의 함정 표적 집계 결과를 인스턴스별로 **30초간** 재사용합니다. 동시에 요청해도 하나의 집계를 공유하며, 조회가 실패하면 [다음 요청에서 다시 조회](backend/src/test/java/com/ssafy/ontop/minigame/telemetry/MoleAuditServiceTests.java)합니다.
 
@@ -128,7 +133,7 @@
 | 두더지로 995냥을 받은 뒤 틀린 그림 찾기 두 판에서 72냥과 108냥을 동시에 요청 | 두 판 합계 **5냥**만 지급하고, 지갑 잔액은 **1,000냥**, 추가 원장 기록은 **1건** |
 | 같은 두 판의 정산을 다시 요청 | 각 판의 지급액은 그대로 유지되고 추가 지급은 **0냥** |
 
-지급할 때마다 확인하는 일일 합계에는 **지갑 ID와 거래 시각을 묶은 MySQL 복합 인덱스**를 추가했습니다. 반면 점프맵 랭킹은 최대 2분간 재사용하되 개인 최고 기록이 바뀌면 즉시 캐시를 비웁니다.
+협동 게임 **꼬치왕**에서는 두 사람 중 한 명에게만 보상이 지급되는 상황도 막아야 했습니다. 경기 ID와 결과를 대조하고 두 사람의 보상을 한 트랜잭션으로 지급했습니다.
 
 <details>
 <summary><strong>지갑 원장 인덱스와 랭킹 캐시의 갱신 기준</strong></summary>
@@ -144,10 +149,10 @@
 
 </details>
 
-협동 게임 **꼬치왕**에서는 두 사람 중 한 명에게만 보상이 지급되는 상황도 막아야 했습니다. 경기 ID와 결과를 대조하고 두 사람의 보상을 한 트랜잭션으로 지급했습니다.
-
 <details>
-<summary><strong>꼬치왕 · 서버 재시작 후에도 미정산 경기를 복구하는 방법</strong></summary>
+<summary><strong>꼬치왕 정산 복구와 흑백수사 기권 처리</strong></summary>
+
+**꼬치왕 · 서버 재시작 후 미정산 경기 복구**
 
 꼬치왕에서 요리사와 서빙 담당이 같은 주문을 보도록 [서버에서 주문 접수·조리·전달 상태](backend/src/main/java/com/ssafy/ontop/game/skewer/coop/domain/SkewerCoopMatch.java)를 관리했습니다.
 
@@ -158,10 +163,7 @@
 
 [재시작 복구 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/SkewerCoopResultJournalTests.java) · [정산 저장 테스트](backend/src/test/java/com/ssafy/ontop/game/skewer/JdbcSkewerCoopResultStoreTests.java)
 
-</details>
-
-<details>
-<summary><strong>흑백수사에서 마지막 상대가 기권하면 보상이 누락되는 문제</strong></summary>
+**흑백수사 · 마지막 상대가 기권하면 보상이 누락되는 문제**
 
 마지막 상대가 기권하면 화면에는 승자가 표시됐지만 정산 검증에서 거절되는 경우가 있었습니다. 경기 종료와 기권 시각을 따로 읽으면서 **기권 시각이 경기 종료 시각보다 늦게** 기록될 수 있었습니다.
 
@@ -171,7 +173,9 @@
 
 </details>
 
-### 실시간 공원 상태 전송
+<a name="실시간-공원-상태-전송"></a>
+
+### 공원 이동 동기화와 첫 화면 렌더링
 
 게임을 마치고 광장으로 돌아오면 같은 채널의 이용자들이 서로의 움직임을 봅니다. [서버](backend/src/main/java/com/ssafy/ontop/table/service/TableHub.java#L3057-L3086)는 한 번의 WebSocket 방송에 필요한 공통 상태를 JSON으로 한 번만 변환해 공유하고, 이동을 요청한 사람에게만 요청 ID를 담은 응답을 따로 보냅니다.
 
@@ -179,7 +183,7 @@
 
 입구에서 가까운 표지판부터 만들고 첫 이동에 필요한 셰이더를 미리 준비했습니다.
 
-모의 API·WebSocket 환경에서 3회 측정한 중앙값을 비교하니 **키 입력 후 첫 이동은 146ms에서 55ms로 빨라졌지만, 공원 첫 표시는 약 1초 늦어졌습니다.**
+**성능 검증**　모의 API와 WebSocket을 사용해 변경 전후 각각 3회 측정한 중앙값을 비교했습니다. **키 입력 후 첫 이동은 146ms에서 55ms로 빨라졌지만, 공원 첫 표시는 약 1초 늦어졌습니다.**
 
 <details>
 <summary><strong>채널 30명 전송 테스트와 네트워크 지연 시 경로 보존</strong></summary>
@@ -192,7 +196,7 @@
 <details>
 <summary><strong>첫 진입 성능 측정 조건과 로딩 시간 비교</strong></summary>
 
-입구에서 **20 m 이내의 [표지판](frontend/park-renewal-preview/DirectionSigns.tsx)**을 먼저 만들고 [먼 시설](frontend/park-renewal-preview/live/FacilityOnApproach.tsx)은 가까이 갈 때 생성했습니다. 첫 이동에 필요한 [재질의 셰이더](frontend/src/world/entryProgramProbes.ts)만 골라 공원을 표시하기 전에 준비했습니다.
+입구에서 **20 m 이내**에 있는 [표지판](frontend/park-renewal-preview/DirectionSigns.tsx)을 먼저 만들고 [먼 시설](frontend/park-renewal-preview/live/FacilityOnApproach.tsx)은 가까이 갈 때 생성했습니다. 첫 이동에 필요한 [재질의 셰이더](frontend/src/world/entryProgramProbes.ts)만 골라 공원을 표시하기 전에 준비했습니다.
 
 | 첫 진입 시 측정 항목 | 변경 전 | 변경 후 |
 | --- | ---: | ---: |
@@ -219,6 +223,14 @@
 1. **공원 입장** — 브라우저가 웹 앱과 3D 모델을 불러옵니다. 서버는 입장 시 정원을 다시 확인하고, 설정된 채널 수 한도 안에서 미리 [새 채널을 엽니다](docs/dynamic-channels.md).
 2. **참가와 관전** — 이동과 착석, 착수 결과를 WebSocket으로 공유합니다. 관전자는 돌을 놓는 대신 [위치 표시와 채팅](frontend/src/game/omok/spectatorEvents.ts)으로 다음 수를 제안합니다.
 3. **경기 종료** — 서버가 승패를 판정하고 경기 결과와 엽전 거래를 MySQL에 기록합니다. 팀은 [행동 로그](docs/behavior-log.md)를 따로 수집해 [이용 흐름을 분석](analytics/README.md)했습니다.
+
+**설계 결정과 이유**
+
+| 상황 | 선택한 방식 | 이유 |
+| --- | --- | --- |
+| 타격 로그 전송 실패 | 게임 진행·정산과 전송 분리 | 로그가 누락돼도 플레이와 보상을 유지합니다. |
+| 보상 요청이 동시에 도착 | 지갑 잠금 후 판 ID로 지급 내역 확인 | 여러 게임이 공유하는 일일 한도를 지킵니다. |
+| 같은 채널에 이동 상태 전송 | 공통 JSON을 한 번만 생성 | 동일한 상태를 이용자 수만큼 변환하는 비용을 줄입니다. |
 
 [앱 서버 구성](infra/app/README.md) · [운영 DB 구성](infra/prod-db/README.md) · [빌드와 배포](infra/ci/README.md)
 
@@ -316,6 +328,8 @@
 ## 실행과 검증
 
 [포팅 매뉴얼](exec/포팅_매뉴얼.md) · [시연 시나리오](exec/시연_시나리오.md) · [프론트엔드 환경](frontend/package.json)
+
+**코드 둘러보기**　[게임·VR 화면](frontend/src/features/) · [게임 판정과 정산](backend/src/main/java/com/ssafy/ontop/) · [로그 분석과 통계 검증](analytics/scripts/)
 
 <details>
 <summary>개발용 공원 실행과 관련 테스트 명령어</summary>
